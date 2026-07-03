@@ -310,37 +310,58 @@
                 title: 'Free VR Experience Event',
                 category: 'VIRTUAL REALITY',
                 desc: 'An interactive campus showcase where all club members could experience premium VR gaming and industrial simulator controls free of charge. Students tried out high-end head-mounted displays and virtual tracking sensors, exploring various spatial simulation tools.',
-                slides: ['[ VR IMAGE PLACEHOLDER A ]', '[ VR IMAGE PLACEHOLDER B ]', '[ VR IMAGE PLACEHOLDER C ]']
+                slides: [
+                    'https://yavuzceliker.github.io/sample-images/image-2.jpg',
+                    'https://yavuzceliker.github.io/sample-images/image-8.jpg',
+                    'https://yavuzceliker.github.io/sample-images/image-14.jpg'
+                ]
             },
             'arduino-workshop': {
                 title: '2-Day Arduino Learning Workshop',
                 category: 'EMBEDDED SYSTEMS',
                 desc: 'A hands-on, two-day intensive training bootcamp focusing on microcontroller programming, basic sensor interfacing, and actuator controls. Students built systems that interacted with temperature sensors, ultrasonic rangefinders, and LCD screens.',
-                slides: ['[ ARDUINO IMAGE PLACEHOLDER A ]', '[ ARDUINO IMAGE PLACEHOLDER B ]']
+                slides: [
+                    'https://yavuzceliker.github.io/sample-images/image-22.jpg',
+                    'https://yavuzceliker.github.io/sample-images/image-30.jpg'
+                ]
             },
             'f1-gaming': {
                 title: 'F1 Racing Gaming Competition',
                 category: 'ESPORTS TOURNAMENT',
                 desc: 'An esports racing tournament conducted on the official F1 game, attracting virtual drivers from all engineering departments to compete for the fastest lap time. The competition was displayed on a large screen with real-time lap timing boards.',
-                slides: ['[ F1 TOURNAMENT PLACEHOLDER A ]', '[ F1 TOURNAMENT PLACEHOLDER B ]', '[ F1 TOURNAMENT PLACEHOLDER C ]']
+                slides: [
+                    'https://yavuzceliker.github.io/sample-images/image-44.jpg',
+                    'https://yavuzceliker.github.io/sample-images/image-52.jpg',
+                    'https://yavuzceliker.github.io/sample-images/image-66.jpg'
+                ]
             },
             'poster-making': {
                 title: 'Poster Making Competition',
                 category: 'CREATIVE TECH',
                 desc: 'A creative competition blending design and technology where participants designed posters utilizing all kinds of digital rendering tools to communicate forward-looking tech concepts.',
-                slides: ['[ POSTER COMP PLACEHOLDER A ]', '[ POSTER COMP PLACEHOLDER B ]']
+                slides: [
+                    'https://yavuzceliker.github.io/sample-images/image-70.jpg',
+                    'https://yavuzceliker.github.io/sample-images/image-81.jpg'
+                ]
             },
             'coding-comp': {
                 title: 'Algorithmic Coding Competition',
                 category: 'SOFTWARE ENGINEERING',
                 desc: 'A fast-paced algorithmic problem-solving contest testing students on efficiency, programming logic, and computational complexity. Competitors solved multiple logical challenges under strict time and memory constraints.',
-                slides: ['[ CODING HACKATHON PLACEHOLDER A ]', '[ CODING HACKATHON PLACEHOLDER B ]']
+                slides: [
+                    'https://yavuzceliker.github.io/sample-images/image-95.jpg',
+                    'https://yavuzceliker.github.io/sample-images/image-104.jpg'
+                ]
             },
             'pc-assembly': {
                 title: 'Live PC Assembly Workshop',
                 category: 'HARDWARE TRAINING',
                 desc: 'A live demonstration led by a hardware expert showing step-by-step assembly of custom computer rigs, component selection, cooling systems, and safety protocols. Attendees learned about cable management and troubleshooting boot sequences.',
-                slides: ['[ PC ASSEMBLY PLACEHOLDER A ]', '[ PC ASSEMBLY PLACEHOLDER B ]', '[ PC ASSEMBLY PLACEHOLDER C ]']
+                slides: [
+                    'https://yavuzceliker.github.io/sample-images/image-118.jpg',
+                    'https://yavuzceliker.github.io/sample-images/image-122.jpg',
+                    'https://yavuzceliker.github.io/sample-images/image-130.jpg'
+                ]
             }
         };
 
@@ -375,12 +396,11 @@
                 return;
             }
             
-            const slideText = currentSlides[currentSlideIndex];
+            const slideImg = currentSlides[currentSlideIndex];
             container.innerHTML = `
-                <div class="w-full h-full flex flex-col items-center justify-center text-slate-300 font-mono text-[10px] gap-2 p-6 text-center transition-all duration-500 bg-white/5 relative">
-                    <i class="fa-regular fa-image text-2xl text-brand-orange animate-pulse"></i>
-                    <span class="font-bold tracking-wider uppercase text-white">${slideText}</span>
-                    <span class="text-[8px] text-slate-500 absolute bottom-3">Slide ${currentSlideIndex + 1} of ${currentSlides.length}</span>
+                <div class="w-full h-full bg-cover bg-center transition-all duration-500 relative" style="background-image: url('${slideImg}');">
+                    <div class="absolute inset-0 bg-black/30"></div>
+                    <span class="text-[8px] text-slate-300 font-mono bg-black/60 px-2.5 py-1 rounded absolute bottom-3 right-3 z-10">Slide ${currentSlideIndex + 1} of ${currentSlides.length}</span>
                 </div>`;
         }
 
