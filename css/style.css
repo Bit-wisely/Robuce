@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Space+Mono:wght@400;700&display=swap');
+
 :root {
   --primary: #ff4b8b;
   --trans-dur: 0.3s;
@@ -5,6 +7,16 @@
 
 @property --angle-1 { syntax: "<angle>"; inherits: false; initial-value: -75deg; }
 @property --angle-2 { syntax: "<angle>"; inherits: false; initial-value: -45deg; }
+
+/* Robotic and sci-fi utility font classes */
+.font-robotic {
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 0.08em;
+}
+.font-tech-mono {
+    font-family: 'Share Tech Mono', 'Space Mono', monospace;
+    letter-spacing: 0.03em;
+}
 
 /* Base typography defaults */
 body {
