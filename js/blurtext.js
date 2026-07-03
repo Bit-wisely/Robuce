@@ -24,6 +24,12 @@ function initBlurText() {
                     segments = text.split('');
                 }
 
+                // Check for gradient classes that cause transparent inheritance issues on nested elements
+                const isGradient = el.classList.contains('gradient-text-pink-orange');
+                if (isGradient) {
+                    el.classList.remove('gradient-text-pink-orange');
+                }
+
                 // Re-populate elements container with span elements
                 el.innerHTML = '';
                 
@@ -38,6 +44,10 @@ function initBlurText() {
                 const spans = segments.map((seg, index) => {
                     const span = document.createElement('span');
                     span.className = 'inline-block will-change-[transform,filter,opacity]';
+                    
+                    if (isGradient) {
+                        span.classList.add('gradient-text-pink-orange');
+                    }
                     
                     // Handle space mapping
                     if (seg === '') {
