@@ -122,7 +122,7 @@
                     <span class="w-2.5 h-2.5 rounded-full bg-brand-pink animate-pulse"></span>
                     <span class="font-mono text-xs sm:text-sm font-bold text-brand-pink tracking-widest uppercase">UCE ROBOTICS LABORATORY STATION</span>
                 </div>
-                <h1 class="text-5xl sm:text-7xl font-extrabold tracking-tight text-white leading-none">
+                <h1 class="text-4xl sm:text-7xl font-extrabold tracking-tight text-white leading-none">
                     Innovate, compete, <br>
                     and <span class="gradient-text-pink-orange font-mono">collaborate</span>
                 </h1>
@@ -169,36 +169,8 @@
                 </p>
             </div>
 
-            <!-- Pillars layout -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="p-6 glass-panel rounded-2xl hover:border-brand-pink/35 transition-colors space-y-4 shadow-xl text-left">
-                    <div class="w-10 h-10 rounded-xl bg-brand-pink/10 flex items-center justify-center text-brand-pink">
-                        <i class="fa-solid fa-laptop-code text-lg"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-white">Technical Workshops</h3>
-                    <p class="text-xs text-slate-300 font-mono leading-relaxed">
-                        Gain hands-on training in microcontrollers (ESP32, Arduino), web development, PC Assembly and more.
-                    </p>
-                </div>
-                <div class="p-6 glass-panel rounded-2xl hover:border-brand-cyan/35 transition-colors space-y-4 shadow-xl text-left">
-                    <div class="w-10 h-10 rounded-xl bg-brand-cyan/10 flex items-center justify-center text-brand-cyan">
-                        <i class="fa-solid fa-trophy text-lg"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-white">Engineering Competitions</h3>
-                    <p class="text-xs text-slate-300 font-mono leading-relaxed">
-                        Compete in college level coding competitions, designing competitions etc...
-                    </p>
-                </div>
-                <div class="p-6 glass-panel rounded-2xl hover:border-brand-orange/35 transition-colors space-y-4 shadow-xl text-left">
-                    <div class="w-10 h-10 rounded-xl bg-brand-orange/10 flex items-center justify-center text-brand-orange">
-                        <i class="fa-solid fa-gamepad text-lg"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-white">Tech & Gaming Events</h3>
-                    <p class="text-xs text-slate-300 font-mono leading-relaxed">
-                        Participate in tech events, collaborative project showcases, and occasional campus esports gaming tournaments.
-                    </p>
-                </div>
-            </div>
+            <!-- Dynamic Masonry grid container -->
+            <div id="masonry-container" class="w-full relative min-h-[350px]"></div>
         </section>
 
         <!-- ================= MEMBERSHIP SECTION ================= -->
@@ -460,6 +432,11 @@
         <span id="toast-message"></span>
     </div>
 
+
+    <!-- GSAP & Masonry Grid Gallery -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="js/masonry-items.js"></script>
+    <script src="js/masonry.js"></script>
 
     <!-- Global Javascript Helper -->
     <script src="js/main.js"></script>

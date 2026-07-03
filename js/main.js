@@ -289,8 +289,6 @@ function highlightCurrentPage() {
 
 // Initialize Logic
 window.addEventListener('DOMContentLoaded', () => {
-    initLeaves();
-    initBirds();
     highlightCurrentPage();
 });
 
