@@ -97,7 +97,8 @@ class MasonryGrid {
         return this.items.map(item => {
             const col = colHeights.indexOf(Math.min(...colHeights));
             const x = columnWidth * col;
-            const height = item.height / 2;
+            const baseWidth = 280; // Reference width for image proportions
+            const height = (item.height / baseWidth) * columnWidth;
             const y = colHeights[col];
             colHeights[col] += height;
             return { ...item, x, y, w: columnWidth, h: height };
