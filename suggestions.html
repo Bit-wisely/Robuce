@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suggestions Hub // UCE ROBOTICS</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Global Custom Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            orange: '#ff6b35',
+                            pink: '#ff4b8b',
+                            cyan: '#00f5ff',
+                            darkBg: '#09090b',
+                            panelBg: '#121215',
+                            border: 'rgba(255, 255, 255, 0.08)'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+                        mono: ['monospace', 'Courier New', 'Courier']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="text-slate-300 antialiased min-h-screen flex flex-col justify-between relative pt-6">
+
+    <!-- BACKDROP OVERLAY FOR MOBILE MENU -->
+    <div id="menu-backdrop" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-15 opacity-0 pointer-events-none transition-all duration-300"></div>
+
+    <!-- FULL PAGE IRIDESCENCE WEBGL BACKGROUND -->
+    <div id="iridescence-bg">
+        <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/60 pointer-events-none z-10"></div>
+        <div class="grid-bg opacity-30 z-10"></div>
+    </div>
+
+    <!-- LEAF AND BIRD EMITTERS DEACTIVATED -->
+
+    <!-- FLOATING DYNAMIC ISLAND NAVBAR -->
+    <div class="sticky top-4 z-20 w-full max-w-6xl mx-auto px-4 pointer-events-none">
+        <header class="glass-nav border border-white/10 rounded-full px-6 md:px-8 py-3.5 flex items-center justify-between pointer-events-auto shadow-2xl relative">
+            <!-- Robotics Club UCE Logo for Mobile -->
+            <a href="index.html" class="flex items-center lg:hidden gap-2">
+                <img src="assets/images/logo.png" class="h-10 w-auto object-contain" alt="Robotics Club UCE Logo">
+            </a>
+            
+            <!-- Robotics Club UCE Logo for Desktop/Tablet -->
+            <a href="index.html" class="hidden lg:flex items-center gap-2">
+                <img src="assets/images/logo.png" class="h-14 w-auto object-contain" alt="Robotics Club UCE Logo">
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-8 font-semibold text-[15px]">
+                <a href="index.html#about" class="nav-btn text-slate-300 hover:text-white transition-colors py-1">About Us</a>
+                <a href="team.html" class="nav-btn text-slate-300 hover:text-white transition-colors py-1">Team</a>
+                <a href="events.html" class="nav-btn text-slate-300 hover:text-white transition-colors py-1">Events</a>
+                <a href="certificates.html" class="nav-btn text-slate-300 hover:text-white transition-colors py-1">Certificate</a>
+                <a href="suggestions.html" class="nav-btn text-slate-300 hover:text-white transition-colors py-1">Suggestions</a>
+            </nav>
+            <!-- Instagram handle & Join Club Action -->
+            <div class="flex items-center gap-2 sm:gap-4 pointer-events-auto">
+                <a href="https://www.instagram.com/roboticsclubuce/" target="_blank" class="hidden sm:flex items-center instagram-glass-btn" title="Follow us on Instagram">
+                    <i class="fa-brands fa-instagram text-sm"></i>
+                    <span>@roboticsclubuce</span>
+                </a>
+                <a href="index.html#membership" class="neu-button hidden sm:inline-flex">
+                    <i class="fa-solid fa-credit-card"></i>
+                    <span>Join Club</span>
+                </a>
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="lg:hidden text-white focus:outline-none hover:text-brand-orange transition-colors p-2" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="absolute top-full left-4 right-4 mt-2 glass-nav rounded-2xl p-6 flex flex-col gap-4 font-semibold text-center pointer-events-auto border border-white/10 shadow-2xl">
+            <a href="index.html#about" class="mobile-nav-btn text-slate-300 hover:text-white transition-colors py-2 border-b border-white/5">About Us</a>
+            <a href="team.html" class="mobile-nav-btn text-slate-300 hover:text-white transition-colors py-2 border-b border-white/5">Team</a>
+            <a href="events.html" class="mobile-nav-btn text-slate-300 hover:text-white transition-colors py-2 border-b border-white/5">Events</a>
+            <a href="certificates.html" class="mobile-nav-btn text-slate-300 hover:text-white transition-colors py-2 border-b border-white/5">Certificate</a>
+            <a href="suggestions.html" class="mobile-nav-btn text-slate-300 hover:text-white transition-colors py-2 border-b border-white/5">Suggestions</a>
+            
+            <div class="flex flex-col gap-3 pt-2 sm:hidden">
+                <a href="https://www.instagram.com/roboticsclubuce/" target="_blank" class="flex items-center justify-center instagram-glass-btn">
+                    <i class="fa-brands fa-instagram text-sm"></i>
+                    <span>@roboticsclubuce</span>
+                </a>
+                <div class="button-wrap btn-neutral w-full">
+                    <a href="index.html#membership" class="w-full">
+                        <span><i class="fa-solid fa-credit-card"></i> Join Club</span>
+                    </a>
+                    <div class="button-shadow"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="relative z-10 max-w-7xl mx-auto px-6 w-full flex-1 flex flex-col justify-center items-center my-12">
+
+        <!-- ================= SUGGESTIONS SECTION ================= -->
+        <section id="suggestions" class="scroll-mt-28 py-16 flex flex-col justify-center items-center active-section w-full">
+            <div class="max-w-3xl space-y-4 text-center">
+                <span class="text-xs font-mono text-brand-pink uppercase tracking-widest block">06 / STUDENT HUB</span>
+                <h2 class="text-4xl font-extrabold text-white">Share Your Ideas & Suggestions</h2>
+                <p class="text-slate-300 leading-relaxed max-w-xl mx-auto">
+                    Have a cool workshop topic in mind, a gaming event proposal, or feedback on lab facilities? Tell us what you want to see next in Robotics Club UCE!
+                </p>
+            </div>
+
+            <div class="max-w-xl w-full mx-auto mt-10 p-8 glass-panel rounded-2xl shadow-2xl border border-white/10">
+                <form id="suggestion-form" onsubmit="event.preventDefault(); submitSuggestion();" class="space-y-5 font-mono text-xs text-slate-300">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="space-y-1">
+                            <label class="block text-[9px] text-brand-pink uppercase font-bold tracking-wider">Name (Optional)</label>
+                            <input type="text" id="suggest-name" placeholder="e.g. Aditya Verma" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-brand-pink">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="block text-[9px] text-brand-pink uppercase font-bold tracking-wider">Reg Number (Optional)</label>
+                            <input type="text" id="suggest-reg" placeholder="e.g. UCE26041" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-brand-pink">
+                        </div>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="block text-[9px] text-brand-pink uppercase font-bold tracking-wider">Suggestion Category</label>
+                        <select id="suggest-category" class="w-full bg-black/80 border border-white/10 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-brand-pink cursor-pointer">
+                            <option value="workshop">Technical Workshop Topic</option>
+                            <option value="gaming">Gaming/Esports Tournament</option>
+                            <option value="coding">Coding/Hackathon Challenge</option>
+                            <option value="lab">Lab Infrastructure Improvement</option>
+                            <option value="other">General Idea</option>
+                        </select>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="block text-[9px] text-brand-pink uppercase font-bold tracking-wider">Your Suggestion</label>
+                        <textarea id="suggest-text" rows="4" placeholder="Describe your idea or what events you want us to conduct..." class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-brand-pink resize-none" required></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-4 mt-2 bg-brand-pink/10 hover:bg-brand-pink/20 border border-brand-pink/30 hover:border-brand-pink rounded-xl text-brand-pink font-bold uppercase transition-all tracking-wider text-center block">
+                        Submit Idea
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-black/10 py-12 border-t border-brand-border/40 text-slate-500 text-xs font-mono relative z-10 mt-auto backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-3">
+                <img src="assets/images/logo.png" class="h-12 w-auto object-contain opacity-70 hover:opacity-100 transition-opacity" alt="Robotics Club UCE Logo">
+            </div>
+            <div>
+                <span>&copy; 2026 UCE ROBOTICS CLUB. All rights reserved.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- TOAST POPUP -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 glass-panel border border-brand-orange text-white text-xs font-mono rounded px-6 py-4 hidden flex items-center gap-3 shadow-2xl transition-all duration-300">
+        <span class="w-2.5 h-2.5 rounded-full bg-brand-orange animate-pulse"></span>
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- Global Javascript Helper -->
+    <script src="js/main.js"></script>
+    <script type="module" src="js/iridescence.js"></script>
+</body>
+</html>

@@ -23,6 +23,34 @@ body {
     pointer-events: none;
 }
 
+#iridescence-bg {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+}
+#iridescence-bg canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+}
+
+@keyframes windSway {
+    0%, 100% {
+        transform: scale(1.05) translate(0, 0) rotate(0deg);
+        filter: brightness(0.95) contrast(1.05);
+    }
+    50% {
+        transform: scale(1.08) translate(-8px, 4px) rotate(0.4deg);
+        filter: brightness(1.05) contrast(0.98);
+    }
+}
+.wind-sway {
+    animation: windSway 15s ease-in-out infinite;
+}
+
 /* Sleek Gradient Text */
 .gradient-text-pink-orange {
     background: linear-gradient(135deg, #ff4b8b 0%, #ff8e53 50%, #00f5ff 100%);

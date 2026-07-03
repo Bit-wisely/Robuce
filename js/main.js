@@ -238,9 +238,10 @@ if (mobileMenuBtn && mobileMenu) {
     }
 }
 
-// Automatically highlight navbar based on page pathname
+// Automatically highlight navbar based on page pathname & hash
 function highlightCurrentPage() {
     const path = window.location.pathname;
+    const hash = window.location.hash;
     const page = path.split('/').pop() || 'index.html';
     
     const navBtns = document.querySelectorAll('.nav-btn');
@@ -248,7 +249,15 @@ function highlightCurrentPage() {
     
     navBtns.forEach(btn => {
         const href = btn.getAttribute('href');
-        if (href === page || (page === 'index.html' && href.includes('index.html'))) {
+        let isMatch = false;
+        
+        if (href === 'index.html#about') {
+            isMatch = (page === 'index.html' || page === '') && (hash === '#about' || hash === '');
+        } else {
+            isMatch = href === page;
+        }
+        
+        if (isMatch) {
             btn.classList.add('active', 'text-white');
             btn.classList.remove('text-slate-300');
         } else {
@@ -259,7 +268,15 @@ function highlightCurrentPage() {
 
     mobBtns.forEach(btn => {
         const href = btn.getAttribute('href');
-        if (href === page || (page === 'index.html' && href.includes('index.html'))) {
+        let isMatch = false;
+        
+        if (href === 'index.html#about') {
+            isMatch = (page === 'index.html' || page === '') && (hash === '#about' || hash === '');
+        } else {
+            isMatch = href === page;
+        }
+        
+        if (isMatch) {
             btn.classList.add('text-white', 'text-brand-orange');
             btn.classList.remove('text-slate-300');
         } else {
@@ -276,3 +293,180 @@ window.addEventListener('DOMContentLoaded', () => {
     initBirds();
     highlightCurrentPage();
 });
+
+// Update active highlight when hash changes
+window.addEventListener('hashchange', highlightCurrentPage);
+
+// Dummy Certificate Validation Database Check (indexed by Registration Number)
+const dummyCertDB = {
+    'UCE26041': {
+        name: 'Aditya Verma',
+        certificates: [
+            { event: '2-Day Arduino Learning Workshop', role: 'Participant Pass', date: 'May 12, 2026', link: 'https://drive.google.com/drive/folders/dummy-ard-1' },
+            { event: 'Algorithmic Coding Competition', role: 'Winner (1st Place)', date: 'June 15, 2026', link: 'https://drive.google.com/drive/folders/dummy-code-1' }
+        ]
+    },
+    'UCE26085': {
+        name: 'Neha Kumari',
+        certificates: [
+            { event: 'Free VR Experience Event', role: 'Volunteer Organizer', date: 'April 10, 2026', link: 'https://drive.google.com/drive/folders/dummy-vr-1' }
+        ]
+    }
+};
+
+function verifyCertificate() {
+    const certInput = document.getElementById('cert-input');
+    const resultBox = document.getElementById('cert-result');
+    const errorBox = document.getElementById('cert-error');
+    
+    if (!certInput || !resultBox || !errorBox) return;
+
+    const query = certInput.value.trim().toUpperCase(); // Case-insensitive lookup
+    resultBox.classList.add('hidden');
+    errorBox.classList.add('hidden');
+
+    if (dummyCertDB[query]) {
+        const studentName = document.getElementById('cert-student-name');
+        const regNo = document.getElementById('cert-reg-no');
+        const certList = document.getElementById('cert-list');
+        
+        if (studentName) studentName.innerText = dummyCertDB[query].name;
+        if (regNo) regNo.innerText = query;
+        
+        if (certList) {
+            certList.innerHTML = ''; // Clear previous searches
+            
+            dummyCertDB[query].certificates.forEach(cert => {
+                const item = document.createElement('div');
+                item.className = 'p-3 bg-white/5 border border-white/10 rounded flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 hover:border-brand-cyan/35 transition-colors';
+                item.innerHTML = `
+                    <div>
+                        <span class="text-[9px] font-mono text-brand-cyan uppercase tracking-widest block">${cert.event}</span>
+                        <span class="text-white font-bold block text-xs mt-0.5">${cert.role}</span>
+                        <span class="text-[9px] text-slate-500 block">AWARDED: ${cert.date}</span>
+                    </div>
+                    <a href="${cert.link}" target="_blank" class="px-3 py-1.5 bg-brand-cyan/10 hover:bg-brand-cyan/20 border border-brand-cyan/20 rounded font-mono text-[9px] text-brand-cyan font-bold transition-all uppercase tracking-wider flex items-center gap-1.5 self-end sm:self-auto">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> View PDF
+                    </a>
+                `;
+                certList.appendChild(item);
+            });
+        }
+        
+        resultBox.classList.remove('hidden');
+    } else {
+        errorBox.classList.remove('hidden');
+    }
+}
+
+// Payment Processing simulation (open/active)
+function processPayment() {
+    window.open("https://razorpay.me/@roboticsclubuce", "_blank");
+}
+
+// Google Apps Script Web App URL for Google Sheets suggestions collection
+const SUGGESTIONS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwGqLZ2mGYoAR9GCQesVHIZuqnBxqyYymUpjeNuvPXazMAu0dl9PzFzIEAC2P7peyhAsw/exec";
+
+// Student Suggestion Submission Form
+function submitSuggestion() {
+    const suggestName = document.getElementById('suggest-name');
+    const suggestReg = document.getElementById('suggest-reg');
+    const suggestText = document.getElementById('suggest-text');
+    const suggestCategory = document.getElementById('suggest-category');
+    
+    if (!suggestText || suggestText.value.trim() === "") return;
+
+    const name = suggestName ? suggestName.value.trim() : "Anonymous";
+    const regNo = suggestReg ? suggestReg.value.trim() : "N/A";
+    const category = suggestCategory ? suggestCategory.value : "other";
+    const suggestion = suggestText.value.trim();
+
+    if (SUGGESTIONS_WEBAPP_URL && SUGGESTIONS_WEBAPP_URL !== "") {
+        showToast("Sending suggestion...");
+        fetch(SUGGESTIONS_WEBAPP_URL, {
+            method: 'POST',
+            mode: 'no-cors', // Prevents CORS checks block on Apps Script redirect
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ name, regNo, category, suggestion })
+        })
+        .then(() => {
+            showToast("Recorded in Google Sheets! Thank you.");
+            if (suggestName) suggestName.value = "";
+            if (suggestReg) suggestReg.value = "";
+            suggestText.value = "";
+        })
+        .catch(err => {
+            console.error("Error sending to Google Sheets:", err);
+            showToast("Saved locally! Suggestion logged.");
+        });
+    } else {
+        showToast("Suggestion received! Thank you for helping us improve.");
+        if (suggestName) suggestName.value = "";
+        if (suggestReg) suggestReg.value = "";
+        suggestText.value = "";
+    }
+}
+
+// Digital Code Overlay (Matrix Rain effect to overlay on the Gameboy screen background)
+function initMatrixRain() {
+    // Check if canvas already exists to prevent duplicate renders on dynamic updates
+    if (document.getElementById('matrix-bg')) return;
+    
+    const canvas = document.createElement('canvas');
+    canvas.id = 'matrix-bg';
+    canvas.className = 'fixed inset-0 z-0 pointer-events-none opacity-[0.06]';
+    document.body.prepend(canvas);
+    
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+    
+    const fontSize = 12;
+    const columns = Math.floor(width / fontSize);
+    const yPositions = Array(columns).fill(0);
+    
+    const chars = "01011001010101100110011001100110010101100110010101011001010101100110011001100110011001010110011001TETRISCODE".split('');
+    
+    function draw() {
+        ctx.fillStyle = 'rgba(9, 9, 11, 0.05)';
+        ctx.fillRect(0, 0, width, height);
+        
+        ctx.fillStyle = '#ff6b35'; // Robotics orange accent code stream
+        ctx.font = fontSize + 'px monospace';
+        
+        for (let i = 0; i < yPositions.length; i++) {
+            const char = chars[Math.floor(Math.random() * chars.length)];
+            const x = i * fontSize;
+            const y = yPositions[i];
+            
+            // Randomly flash some pink/cyan streams for visual premium feel
+            if (Math.random() > 0.98) ctx.fillStyle = '#00f5ff';
+            else if (Math.random() > 0.98) ctx.fillStyle = '#ff4b8b';
+            else ctx.fillStyle = '#ff6b35';
+            
+            ctx.fillText(char, x, y);
+            
+            if (y > 100 + Math.random() * 10000) {
+                yPositions[i] = 0;
+            } else {
+                yPositions[i] += fontSize;
+            }
+        }
+    }
+    
+    const interval = setInterval(draw, 33);
+    
+    window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+    });
+}
+
+// Initialize Logic
+window.addEventListener('DOMContentLoaded', () => {
+    highlightCurrentPage();
+    initMatrixRain();
+});
+

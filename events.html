@@ -39,21 +39,13 @@
     <!-- BACKDROP OVERLAY FOR MOBILE MENU -->
     <div id="menu-backdrop" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-15 opacity-0 pointer-events-none transition-all duration-300"></div>
 
-    <!-- FULL PAGE CRYSTAL CLEAR BACKGROUND WITH PARALLAX -->
-    <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none bg-black">
-        <video autoPlay muted loop playsInline aria-hidden="true" class="w-full h-full object-cover object-center opacity-80">
-            <source src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/bg-hero-0BnFGdr81Ifnj3WbBZoNt1KE4D5DMT.mp4" type="video/mp4"/>
-        </video>
-        <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent pointer-events-none"></div>
-        <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/60 pointer-events-none"></div>
-        <div class="grid-bg"></div>
+    <!-- FULL PAGE IRIDESCENCE WEBGL BACKGROUND -->
+    <div id="iridescence-bg">
+        <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/60 pointer-events-none z-10"></div>
+        <div class="grid-bg opacity-30 z-10"></div>
     </div>
 
-    <!-- BIRD EMITTER LAYER -->
-    <div id="bird-container" class="fixed inset-0 z-4 pointer-events-none overflow-hidden"></div>
-
-    <!-- LEAF EMITTER LAYER -->
-    <div id="leaf-container" class="fixed inset-0 z-5 pointer-events-none overflow-hidden"></div>
+    <!-- LEAF AND BIRD EMITTERS DEACTIVATED -->
 
     <!-- FLOATING DYNAMIC ISLAND NAVBAR -->
     <div class="sticky top-4 z-20 w-full max-w-6xl mx-auto px-4 pointer-events-none">
@@ -70,18 +62,17 @@
 
             <!-- Navigation Links -->
             <nav class="hidden lg:flex items-center gap-8 font-semibold text-[15px]">
-                <a href="about.html" class="nav-btn text-slate-300 hover:text-white transition-colors py-1">About Us</a>
+                <a href="index.html#about" class="nav-btn text-slate-300 hover:text-white transition-colors py-1">About Us</a>
                 <a href="team.html" class="nav-btn text-slate-300 hover:text-white transition-colors py-1">Team</a>
                 <a href="events.html" class="nav-btn text-slate-300 hover:text-white transition-colors py-1">Events</a>
                 <a href="certificates.html" class="nav-btn text-slate-300 hover:text-white transition-colors py-1">Certificate</a>
-                <a href="index.html#membership" class="nav-btn text-slate-300 hover:text-white transition-colors py-1">Membership</a>
+                <a href="suggestions.html" class="nav-btn text-slate-300 hover:text-white transition-colors py-1">Suggestions</a>
             </nav>
-
             <!-- Instagram handle & Join Club Action -->
             <div class="flex items-center gap-2 sm:gap-4 pointer-events-auto">
-                <a href="https://instagram.com/uce_robotics" target="_blank" class="hidden sm:flex items-center instagram-glass-btn" title="Follow us on Instagram">
+                <a href="https://www.instagram.com/roboticsclubuce/" target="_blank" class="hidden sm:flex items-center instagram-glass-btn" title="Follow us on Instagram">
                     <i class="fa-brands fa-instagram text-sm"></i>
-                    <span>@uce_robotics</span>
+                    <span>@roboticsclubuce</span>
                 </a>
                 <a href="index.html#membership" class="neu-button hidden sm:inline-flex">
                     <i class="fa-solid fa-credit-card"></i>
@@ -96,16 +87,16 @@
 
         <!-- Mobile Dropdown Menu -->
         <div id="mobile-menu" class="absolute top-full left-4 right-4 mt-2 glass-nav rounded-2xl p-6 flex flex-col gap-4 font-semibold text-center pointer-events-auto border border-white/10 shadow-2xl">
-            <a href="about.html" class="mobile-nav-btn text-slate-300 hover:text-white transition-colors py-2 border-b border-white/5">About Us</a>
+            <a href="index.html#about" class="mobile-nav-btn text-slate-300 hover:text-white transition-colors py-2 border-b border-white/5">About Us</a>
             <a href="team.html" class="mobile-nav-btn text-slate-300 hover:text-white transition-colors py-2 border-b border-white/5">Team</a>
             <a href="events.html" class="mobile-nav-btn text-slate-300 hover:text-white transition-colors py-2 border-b border-white/5">Events</a>
             <a href="certificates.html" class="mobile-nav-btn text-slate-300 hover:text-white transition-colors py-2 border-b border-white/5">Certificate</a>
-            <a href="index.html#membership" class="mobile-nav-btn text-slate-300 hover:text-white transition-colors py-2 border-b border-white/5">Membership</a>
+            <a href="suggestions.html" class="mobile-nav-btn text-slate-300 hover:text-white transition-colors py-2 border-b border-white/5">Suggestions</a>
             
             <div class="flex flex-col gap-3 pt-2 sm:hidden">
-                <a href="https://instagram.com/uce_robotics" target="_blank" class="flex items-center justify-center instagram-glass-btn">
+                <a href="https://www.instagram.com/roboticsclubuce/" target="_blank" class="flex items-center justify-center instagram-glass-btn">
                     <i class="fa-brands fa-instagram text-sm"></i>
-                    <span>@uce_robotics</span>
+                    <span>@roboticsclubuce</span>
                 </a>
                 <div class="button-wrap btn-neutral w-full">
                     <a href="index.html#membership" class="w-full">
@@ -115,6 +106,7 @@
                 </div>
             </div>
         </div>
+    </div>
     </div>
 
     <!-- MAIN CONTENT CONTAINER -->
@@ -126,145 +118,134 @@
                 <span class="text-xs font-mono text-brand-orange uppercase tracking-widest block">03 / EVENT ACCESS PASSES</span>
                 <h2 class="text-4xl font-extrabold text-white">Upcoming Events & Workshops</h2>
                 <p class="text-slate-300 leading-relaxed">
-                    Claim your digital laboratory access pass. Hover over the tickets to experience 3D perspective rotations.
+                    All future events will be announced here. Please share if you have any suggestions.
                 </p>
             </div>
 
-            <!-- Event tickets layout -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 w-full max-w-6xl">
-                <!-- Ticket 1 -->
-                <div class="ticket-wrapper ticket-brand-pink">
-                    <div class="ticket">
-                        <div class="t-main">
-                            <div class="t-content">
-                                <div class="t-header">
-                                    <div class="t-logo">
-                                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <rect x="5" y="5" width="14" height="14" rx="2" stroke="currentColor" stroke-width="2"/>
-                                            <circle cx="12" cy="12" r="3" fill="currentColor"/>
-                                        </svg>
-                                        <span>ROB_UCE</span>
-                                    </div>
-                                    <div class="t-type">Workshop</div>
-                                </div>
-                                <h3 class="t-title">ROS2 & ESP32</h3>
-                                <p class="t-subtitle">Microcontrollers interface tutorial</p>
-                                <div class="t-details">
-                                    <div class="t-detail-item">
-                                        <span class="t-label">Date</span>
-                                        <span class="t-value">JULY 14, 2026</span>
-                                    </div>
-                                    <div class="t-detail-item">
-                                        <span class="t-label">Location</span>
-                                        <span class="t-value">Lab room 304</span>
-                                    </div>
-                                </div>
-                            </div>
+            <!-- Event tickets placeholder -->
+            <div class="p-8 glass-panel rounded-2xl border border-dashed border-white/20 text-center space-y-4 max-w-xl w-full mx-auto shadow-2xl">
+                <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center mx-auto text-brand-orange animate-pulse">
+                    <i class="fa-solid fa-calendar-days text-xl"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white">No Upcoming Events Scheduled</h3>
+                <p class="text-xs text-slate-400 font-mono leading-relaxed">
+                    We are currently planning our agenda for the next academic semester. Check back soon for announcements on upcoming technical workshops and coding competitions!
+                </p>
+            </div>
+        </section>
+
+        <!-- ================= PAST EVENTS SECTION ================= -->
+        <section id="past-events" class="scroll-mt-28 py-16 flex flex-col justify-center space-y-12 active-section">
+            <div class="max-w-3xl space-y-4">
+                <span class="text-xs font-mono text-brand-cyan uppercase tracking-widest block">04 / COMPLETED INITIATIVES</span>
+                <h2 class="text-4xl font-extrabold text-white">Past Events & Achievements</h2>
+                <p class="text-slate-300 leading-relaxed">
+                    We regularly conduct technical workshops, gaming tournaments, and tech contests at the college level to drive hands-on learning and team collaboration.
+                </p>
+            </div>
+
+            <!-- Past events grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Event 1: VR Experience -->
+                <div onclick="openEventModal('vr-experience')" class="p-6 glass-panel rounded-2xl hover:border-brand-pink/35 transition-all duration-300 cursor-pointer hover:scale-[1.02] space-y-4 shadow-xl flex flex-col justify-between">
+                    <div class="space-y-4 text-left">
+                        <div class="w-10 h-10 rounded-xl bg-brand-pink/10 flex items-center justify-center text-brand-pink">
+                            <i class="fa-solid fa-vr-cardboard text-lg"></i>
                         </div>
-                        <div class="t-perforation">
-                            <span class="t-perf-line"></span>
+                        <div>
+                            <span class="text-[9px] font-mono text-brand-pink uppercase tracking-widest block">Virtual Reality</span>
+                            <h3 class="text-lg font-bold text-white">Free VR Experience Event</h3>
                         </div>
-                        <div class="t-stub">
-                            <div class="t-barcode-container">
-                                <div class="t-barcode"></div>
-                                <div class="t-barcode-id">UCE-ROB-1407</div>
-                            </div>
-                            <div class="t-admit">
-                                <span class="t-admit-text">Admit</span>
-                                <span class="t-admit-num">01</span>
-                            </div>
-                        </div>
+                        <p class="text-xs text-slate-300 font-mono leading-relaxed">
+                            An interactive campus showcase where all club members could experience premium VR gaming and industrial simulator controls free of charge.
+                        </p>
                     </div>
+                    <span class="text-[9px] font-mono text-slate-500 mt-2 block border-t border-white/5 pt-2 text-left">COLLEGE LEVEL // COMPLETED // CLICK FOR DETAILS</span>
                 </div>
 
-                <!-- Ticket 2 -->
-                <div class="ticket-wrapper ticket-brand-cyan">
-                    <div class="ticket">
-                        <div class="t-main">
-                            <div class="t-content">
-                                <div class="t-header">
-                                    <div class="t-logo">
-                                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <rect x="5" y="5" width="14" height="14" rx="2" stroke="currentColor" stroke-width="2"/>
-                                            <circle cx="12" cy="12" r="3" fill="currentColor"/>
-                                        </svg>
-                                        <span>ROB_UCE</span>
-                                    </div>
-                                    <div class="t-type">Hackathon</div>
-                                </div>
-                                <h3 class="t-title">Navigation</h3>
-                                <p class="t-subtitle">Auto-navigation simulator trial</p>
-                                <div class="t-details">
-                                    <div class="t-detail-item">
-                                        <span class="t-label">Date</span>
-                                        <span class="t-value">AUG 02, 2026</span>
-                                    </div>
-                                    <div class="t-detail-item">
-                                        <span class="t-label">Location</span>
-                                        <span class="t-value">UCE Main Hall</span>
-                                    </div>
-                                </div>
-                            </div>
+                <!-- Event 2: Arduino Workshop -->
+                <div onclick="openEventModal('arduino-workshop')" class="p-6 glass-panel rounded-2xl hover:border-brand-cyan/35 transition-all duration-300 cursor-pointer hover:scale-[1.02] space-y-4 shadow-xl flex flex-col justify-between">
+                    <div class="space-y-4 text-left">
+                        <div class="w-10 h-10 rounded-xl bg-brand-cyan/10 flex items-center justify-center text-brand-cyan">
+                            <i class="fa-solid fa-microchip text-lg"></i>
                         </div>
-                        <div class="t-perforation">
-                            <span class="t-perf-line"></span>
+                        <div>
+                            <span class="text-[9px] font-mono text-brand-cyan uppercase tracking-widest block">Embedded Systems</span>
+                            <h3 class="text-lg font-bold text-white">2-Day Arduino Learning Workshop</h3>
                         </div>
-                        <div class="t-stub">
-                            <div class="t-barcode-container">
-                                <div class="t-barcode"></div>
-                                <div class="t-barcode-id">UCE-ROB-0208</div>
-                            </div>
-                            <div class="t-admit">
-                                <span class="t-admit-text">Admit</span>
-                                <span class="t-admit-num">02</span>
-                            </div>
-                        </div>
+                        <p class="text-xs text-slate-300 font-mono leading-relaxed">
+                            A hands-on, two-day intensive training bootcamp focusing on microcontroller programming, basic sensor interfacing, and actuator controls.
+                        </p>
                     </div>
+                    <span class="text-[9px] font-mono text-slate-500 mt-2 block border-t border-white/5 pt-2 text-left">COLLEGE LEVEL // COMPLETED // CLICK FOR DETAILS</span>
                 </div>
 
-                <!-- Ticket 3 -->
-                <div class="ticket-wrapper ticket-brand-orange">
-                    <div class="ticket">
-                        <div class="t-main">
-                            <div class="t-content">
-                                <div class="t-header">
-                                    <div class="t-logo">
-                                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <rect x="5" y="5" width="14" height="14" rx="2" stroke="currentColor" stroke-width="2"/>
-                                            <circle cx="12" cy="12" r="3" fill="currentColor"/>
-                                        </svg>
-                                        <span>ROB_UCE</span>
-                                    </div>
-                                    <div class="t-type">Symposium</div>
-                                </div>
-                                <h3 class="t-title">Exhibition</h3>
-                                <p class="t-subtitle">Robotics annual hardware show</p>
-                                <div class="t-details">
-                                    <div class="t-detail-item">
-                                        <span class="t-label">Date</span>
-                                        <span class="t-value">SEP 10, 2026</span>
-                                    </div>
-                                    <div class="t-detail-item">
-                                        <span class="t-label">Location</span>
-                                        <span class="t-value">Campus Plaza</span>
-                                    </div>
-                                </div>
-                            </div>
+                <!-- Event 3: F1 Gaming Competition -->
+                <div onclick="openEventModal('f1-gaming')" class="p-6 glass-panel rounded-2xl hover:border-brand-orange/35 transition-all duration-300 cursor-pointer hover:scale-[1.02] space-y-4 shadow-xl flex flex-col justify-between">
+                    <div class="space-y-4 text-left">
+                        <div class="w-10 h-10 rounded-xl bg-brand-orange/10 flex items-center justify-center text-brand-orange">
+                            <i class="fa-solid fa-gamepad text-lg"></i>
                         </div>
-                        <div class="t-perforation">
-                            <span class="t-perf-line"></span>
+                        <div>
+                            <span class="text-[9px] font-mono text-brand-orange uppercase tracking-widest block">Esports Tournament</span>
+                            <h3 class="text-lg font-bold text-white">F1 Racing Gaming Competition</h3>
                         </div>
-                        <div class="t-stub">
-                            <div class="t-barcode-container">
-                                <div class="t-barcode"></div>
-                                <div class="t-barcode-id">UCE-ROB-1009</div>
-                            </div>
-                            <div class="t-admit">
-                                <span class="t-admit-text">Admit</span>
-                                <span class="t-admit-num">03</span>
-                            </div>
-                        </div>
+                        <p class="text-xs text-slate-300 font-mono leading-relaxed">
+                            An esports racing tournament conducted on the official F1 game, attracting virtual drivers from all engineering departments to compete for the fastest lap time.
+                        </p>
                     </div>
+                    <span class="text-[9px] font-mono text-slate-500 mt-2 block border-t border-white/5 pt-2 text-left">COLLEGE LEVEL // COMPLETED // CLICK FOR DETAILS</span>
+                </div>
+
+                <!-- Event 4: Poster Making Competition -->
+                <div onclick="openEventModal('poster-making')" class="p-6 glass-panel rounded-2xl hover:border-brand-pink/35 transition-all duration-300 cursor-pointer hover:scale-[1.02] space-y-4 shadow-xl flex flex-col justify-between">
+                    <div class="space-y-4 text-left">
+                        <div class="w-10 h-10 rounded-xl bg-brand-pink/10 flex items-center justify-center text-brand-pink">
+                            <i class="fa-solid fa-palette text-lg"></i>
+                        </div>
+                        <div>
+                            <span class="text-[9px] font-mono text-brand-pink uppercase tracking-widest block">Creative Tech</span>
+                            <h3 class="text-lg font-bold text-white">Poster Making Competition</h3>
+                        </div>
+                        <p class="text-xs text-slate-300 font-mono leading-relaxed">
+                            A creative competition blending design and technology where participants designed posters utilizing all kinds of tools.
+                        </p>
+                    </div>
+                    <span class="text-[9px] font-mono text-slate-500 mt-2 block border-t border-white/5 pt-2 text-left">COLLEGE LEVEL // COMPLETED // CLICK FOR DETAILS</span>
+                </div>
+
+                <!-- Event 5: Coding Competition -->
+                <div onclick="openEventModal('coding-comp')" class="p-6 glass-panel rounded-2xl hover:border-brand-cyan/35 transition-all duration-300 cursor-pointer hover:scale-[1.02] space-y-4 shadow-xl flex flex-col justify-between">
+                    <div class="space-y-4 text-left">
+                        <div class="w-10 h-10 rounded-xl bg-brand-cyan/10 flex items-center justify-center text-brand-cyan">
+                            <i class="fa-solid fa-code text-lg"></i>
+                        </div>
+                        <div>
+                            <span class="text-[9px] font-mono text-brand-cyan uppercase tracking-widest block">Software Engineering</span>
+                            <h3 class="text-lg font-bold text-white">Algorithmic Coding Competition</h3>
+                        </div>
+                        <p class="text-xs text-slate-300 font-mono leading-relaxed">
+                            A fast-paced algorithmic problem-solving contest testing students on efficiency, programming logic, and computational complexity.
+                        </p>
+                    </div>
+                    <span class="text-[9px] font-mono text-slate-500 mt-2 block border-t border-white/5 pt-2 text-left">COLLEGE LEVEL // COMPLETED // CLICK FOR DETAILS</span>
+                </div>
+
+                <!-- Event 6: PC Assembly Workshop -->
+                <div onclick="openEventModal('pc-assembly')" class="p-6 glass-panel rounded-2xl hover:border-brand-orange/35 transition-all duration-300 cursor-pointer hover:scale-[1.02] space-y-4 shadow-xl flex flex-col justify-between">
+                    <div class="space-y-4 text-left">
+                        <div class="w-10 h-10 rounded-xl bg-brand-orange/10 flex items-center justify-center text-brand-orange">
+                            <i class="fa-solid fa-screwdriver-wrench text-lg"></i>
+                        </div>
+                        <div>
+                            <span class="text-[9px] font-mono text-brand-orange uppercase tracking-widest block">Hardware Training</span>
+                            <h3 class="text-lg font-bold text-white">Live PC Assembly Workshop</h3>
+                        </div>
+                        <p class="text-xs text-slate-300 font-mono leading-relaxed">
+                            A live demonstration led by a hardware expert showing step-by-step assembly of custom computer rigs, component selection, and safety protocols.
+                        </p>
+                    </div>
+                    <span class="text-[9px] font-mono text-slate-500 mt-2 block border-t border-white/5 pt-2 text-left">COLLEGE LEVEL // COMPLETED // CLICK FOR DETAILS</span>
                 </div>
             </div>
         </section>
@@ -274,14 +255,7 @@
     <footer class="bg-black/10 py-12 border-t border-brand-border/40 text-slate-500 text-xs font-mono relative z-10 mt-auto backdrop-blur-md">
         <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
             <div class="flex items-center gap-3">
-                <svg viewBox="0 0 450 120" class="h-12 w-auto text-white/50" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <g transform="translate(10, 10)">
-                        <rect x="25" y="25" width="50" height="50" rx="6" transform="rotate(45 50 50)" stroke="currentColor" stroke-width="5" fill="none"/>
-                        <rect x="36" y="38" width="28" height="20" rx="4" fill="currentColor"/>
-                    </g>
-                    <text x="120" y="65" font-family="system-ui, sans-serif" font-size="44" font-weight="900" fill="currentColor" letter-spacing="4">ROBOTICS</text>
-                    <text x="120" y="95" font-family="monospace" font-size="18" font-weight="700" fill="#ff6b35" letter-spacing="6">CLUB | UCE</text>
-                </svg>
+                <img src="assets/images/logo.png" class="h-12 w-auto object-contain opacity-70 hover:opacity-100 transition-opacity" alt="Robotics Club UCE Logo">
             </div>
             <div>
                 <span>&copy; 2026 UCE ROBOTICS CLUB. All rights reserved.</span>
@@ -296,7 +270,153 @@
     </div>
 
 
+    <!-- EVENT DETAIL MODAL OVERLAY -->
+    <div id="event-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md hidden opacity-0 transition-all duration-300 pointer-events-auto">
+        <div class="glass-panel border border-brand-orange/40 rounded-2xl max-w-lg w-full mx-4 overflow-hidden shadow-2xl relative transform scale-95 transition-all duration-300">
+            <!-- Modal Header -->
+            <div class="bg-black/35 px-6 py-4 border-b border-white/10 flex items-center justify-between font-mono text-xs text-white">
+                <span id="modal-event-category" class="font-bold tracking-wider text-brand-orange">EVENT DETAILS</span>
+                <button onclick="closeEventModal()" class="text-slate-400 hover:text-white transition-colors text-lg" aria-label="Close Modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <div class="p-6 space-y-6">
+                <!-- Image Slider Carousel -->
+                <div class="relative w-full aspect-video bg-white/5 border border-white/15 rounded-lg overflow-hidden flex items-center justify-center">
+                    <div id="modal-slides-container" class="w-full h-full relative">
+                        <!-- Dynamic slides injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Event Info -->
+                <div class="space-y-3 text-left">
+                    <h3 id="modal-event-title" class="text-lg sm:text-xl font-bold text-white">Event Title</h3>
+                    <p id="modal-event-desc" class="text-xs text-slate-300 font-mono leading-relaxed">
+                        Event description placeholder text.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Global Javascript Helper -->
     <script src="js/main.js"></script>
+    <script type="module" src="js/iridescence.js"></script>
+    
+    <script>
+        const pastEventsData = {
+            'vr-experience': {
+                title: 'Free VR Experience Event',
+                category: 'VIRTUAL REALITY',
+                desc: 'An interactive campus showcase where all club members could experience premium VR gaming and industrial simulator controls free of charge. Students tried out high-end head-mounted displays and virtual tracking sensors, exploring various spatial simulation tools.',
+                slides: ['[ VR IMAGE PLACEHOLDER A ]', '[ VR IMAGE PLACEHOLDER B ]', '[ VR IMAGE PLACEHOLDER C ]']
+            },
+            'arduino-workshop': {
+                title: '2-Day Arduino Learning Workshop',
+                category: 'EMBEDDED SYSTEMS',
+                desc: 'A hands-on, two-day intensive training bootcamp focusing on microcontroller programming, basic sensor interfacing, and actuator controls. Students built systems that interacted with temperature sensors, ultrasonic rangefinders, and LCD screens.',
+                slides: ['[ ARDUINO IMAGE PLACEHOLDER A ]', '[ ARDUINO IMAGE PLACEHOLDER B ]']
+            },
+            'f1-gaming': {
+                title: 'F1 Racing Gaming Competition',
+                category: 'ESPORTS TOURNAMENT',
+                desc: 'An esports racing tournament conducted on the official F1 game, attracting virtual drivers from all engineering departments to compete for the fastest lap time. The competition was displayed on a large screen with real-time lap timing boards.',
+                slides: ['[ F1 TOURNAMENT PLACEHOLDER A ]', '[ F1 TOURNAMENT PLACEHOLDER B ]', '[ F1 TOURNAMENT PLACEHOLDER C ]']
+            },
+            'poster-making': {
+                title: 'Poster Making Competition',
+                category: 'CREATIVE TECH',
+                desc: 'A creative competition blending design and technology where participants designed posters utilizing all kinds of digital rendering tools to communicate forward-looking tech concepts.',
+                slides: ['[ POSTER COMP PLACEHOLDER A ]', '[ POSTER COMP PLACEHOLDER B ]']
+            },
+            'coding-comp': {
+                title: 'Algorithmic Coding Competition',
+                category: 'SOFTWARE ENGINEERING',
+                desc: 'A fast-paced algorithmic problem-solving contest testing students on efficiency, programming logic, and computational complexity. Competitors solved multiple logical challenges under strict time and memory constraints.',
+                slides: ['[ CODING HACKATHON PLACEHOLDER A ]', '[ CODING HACKATHON PLACEHOLDER B ]']
+            },
+            'pc-assembly': {
+                title: 'Live PC Assembly Workshop',
+                category: 'HARDWARE TRAINING',
+                desc: 'A live demonstration led by a hardware expert showing step-by-step assembly of custom computer rigs, component selection, cooling systems, and safety protocols. Attendees learned about cable management and troubleshooting boot sequences.',
+                slides: ['[ PC ASSEMBLY PLACEHOLDER A ]', '[ PC ASSEMBLY PLACEHOLDER B ]', '[ PC ASSEMBLY PLACEHOLDER C ]']
+            }
+        };
+
+        let slideInterval = null;
+        let currentSlideIndex = 0;
+        let currentSlides = [];
+
+        function startSlideShow(slides) {
+            clearInterval(slideInterval);
+            currentSlides = slides || [];
+            currentSlideIndex = 0;
+            renderSlide();
+            
+            if (currentSlides.length > 1) {
+                slideInterval = setInterval(() => {
+                    currentSlideIndex = (currentSlideIndex + 1) % currentSlides.length;
+                    renderSlide();
+                }, 2000);
+            }
+        }
+
+        function renderSlide() {
+            const container = document.getElementById('modal-slides-container');
+            if (!container) return;
+            
+            if (currentSlides.length === 0) {
+                container.innerHTML = `
+                    <div class="w-full h-full flex flex-col items-center justify-center text-slate-500 font-mono text-[9px] gap-1 bg-white/5">
+                        <i class="fa-regular fa-image text-lg"></i>
+                        <span>NO IMAGES TO DISPLAY</span>
+                    </div>`;
+                return;
+            }
+            
+            const slideText = currentSlides[currentSlideIndex];
+            container.innerHTML = `
+                <div class="w-full h-full flex flex-col items-center justify-center text-slate-300 font-mono text-[10px] gap-2 p-6 text-center transition-all duration-500 bg-white/5 relative">
+                    <i class="fa-regular fa-image text-2xl text-brand-orange animate-pulse"></i>
+                    <span class="font-bold tracking-wider uppercase text-white">${slideText}</span>
+                    <span class="text-[8px] text-slate-500 absolute bottom-3">Slide ${currentSlideIndex + 1} of ${currentSlides.length}</span>
+                </div>`;
+        }
+
+        function openEventModal(eventId) {
+            const event = pastEventsData[eventId];
+            if (!event) return;
+            
+            document.getElementById('modal-event-title').innerText = event.title;
+            document.getElementById('modal-event-category').innerText = event.category + ' // INFO';
+            document.getElementById('modal-event-desc').innerText = event.desc;
+            
+            startSlideShow(event.slides);
+            
+            const modal = document.getElementById('event-modal');
+            modal.classList.remove('hidden');
+            modal.offsetHeight;
+            modal.classList.remove('opacity-0');
+            modal.querySelector('.glass-panel').classList.remove('scale-95');
+        }
+
+        function closeEventModal() {
+            clearInterval(slideInterval);
+            const modal = document.getElementById('event-modal');
+            modal.classList.add('opacity-0');
+            modal.querySelector('.glass-panel').classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Close modal when clicking outside the panel
+        document.getElementById('event-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeEventModal();
+            }
+        });
+    </script>
 </body>
 </html>

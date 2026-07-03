@@ -41,21 +41,13 @@
 
 
 
-    <!-- FULL PAGE CRYSTAL CLEAR BACKGROUND WITH PARALLAX -->
-    <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none bg-black">
-        <video autoPlay muted loop playsInline aria-hidden="true" class="w-full h-full object-cover object-center opacity-80">
-            <source src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/bg-hero-0BnFGdr81Ifnj3WbBZoNt1KE4D5DMT.mp4" type="video/mp4"/>
-        </video>
-        <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent pointer-events-none"></div>
-        <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/60 pointer-events-none"></div>
-        <div class="grid-bg"></div>
+    <!-- FULL PAGE IRIDESCENCE WEBGL BACKGROUND -->
+    <div id="iridescence-bg">
+        <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/60 pointer-events-none z-10"></div>
+        <div class="grid-bg opacity-30 z-10"></div>
     </div>
 
-    <!-- BIRD EMITTER LAYER -->
-    <div id="bird-container" class="fixed inset-0 z-4 pointer-events-none overflow-hidden"></div>
-
-    <!-- LEAF EMITTER LAYER -->
-    <div id="leaf-container" class="fixed inset-0 z-5 pointer-events-none overflow-hidden"></div>
+    <!-- LEAF AND BIRD EMITTERS DEACTIVATED -->
 
     <!-- FLOATING DYNAMIC ISLAND NAVBAR -->
     <div class="sticky top-4 z-20 w-full max-w-6xl mx-auto px-4 pointer-events-none">
@@ -72,18 +64,18 @@
 
             <!-- Navigation Links -->
             <nav class="hidden lg:flex items-center gap-8 font-semibold text-[15px]">
-                <a href="about.html" class="nav-btn text-slate-300 hover:text-white transition-colors py-1">About Us</a>
+                <a href="index.html#about" class="nav-btn text-slate-300 hover:text-white transition-colors py-1">About Us</a>
                 <a href="team.html" class="nav-btn text-slate-300 hover:text-white transition-colors py-1">Team</a>
                 <a href="events.html" class="nav-btn text-slate-300 hover:text-white transition-colors py-1">Events</a>
                 <a href="certificates.html" class="nav-btn text-slate-300 hover:text-white transition-colors py-1">Certificate</a>
-                <a href="index.html#membership" class="nav-btn text-slate-300 hover:text-white transition-colors py-1">Membership</a>
+                <a href="suggestions.html" class="nav-btn text-slate-300 hover:text-white transition-colors py-1">Suggestions</a>
             </nav>
 
             <!-- Instagram handle & Join Club Action -->
             <div class="flex items-center gap-2 sm:gap-4 pointer-events-auto">
-                <a href="https://instagram.com/uce_robotics" target="_blank" class="hidden sm:flex items-center instagram-glass-btn" title="Follow us on Instagram">
+                <a href="https://www.instagram.com/roboticsclubuce/" target="_blank" class="hidden sm:flex items-center instagram-glass-btn" title="Follow us on Instagram">
                     <i class="fa-brands fa-instagram text-sm"></i>
-                    <span>@uce_robotics</span>
+                    <span>@roboticsclubuce</span>
                 </a>
                 <a href="#membership" class="neu-button hidden sm:inline-flex">
                     <i class="fa-solid fa-credit-card"></i>
@@ -98,16 +90,16 @@
 
         <!-- Mobile Dropdown Menu -->
         <div id="mobile-menu" class="absolute top-full left-4 right-4 mt-2 glass-nav rounded-2xl p-6 flex flex-col gap-4 font-semibold text-center pointer-events-auto border border-white/10 shadow-2xl">
-            <a href="about.html" class="mobile-nav-btn text-slate-300 hover:text-white transition-colors py-2 border-b border-white/5">About Us</a>
+            <a href="index.html#about" class="mobile-nav-btn text-slate-300 hover:text-white transition-colors py-2 border-b border-white/5">About Us</a>
             <a href="team.html" class="mobile-nav-btn text-slate-300 hover:text-white transition-colors py-2 border-b border-white/5">Team</a>
             <a href="events.html" class="mobile-nav-btn text-slate-300 hover:text-white transition-colors py-2 border-b border-white/5">Events</a>
             <a href="certificates.html" class="mobile-nav-btn text-slate-300 hover:text-white transition-colors py-2 border-b border-white/5">Certificate</a>
-            <a href="index.html#membership" class="mobile-nav-btn text-slate-300 hover:text-white transition-colors py-2 border-b border-white/5">Membership</a>
+            <a href="suggestions.html" class="mobile-nav-btn text-slate-300 hover:text-white transition-colors py-2 border-b border-white/5">Suggestions</a>
             
             <div class="flex flex-col gap-3 pt-2 sm:hidden">
-                <a href="https://instagram.com/uce_robotics" target="_blank" class="flex items-center justify-center instagram-glass-btn">
+                <a href="https://www.instagram.com/roboticsclubuce/" target="_blank" class="flex items-center justify-center instagram-glass-btn">
                     <i class="fa-brands fa-instagram text-sm"></i>
-                    <span>@uce_robotics</span>
+                    <span>@roboticsclubuce</span>
                 </a>
                 <div class="button-wrap btn-neutral w-full">
                     <a href="#membership" class="w-full">
@@ -130,15 +122,13 @@
                     <span class="w-2.5 h-2.5 rounded-full bg-brand-pink animate-pulse"></span>
                     <span class="font-mono text-xs sm:text-sm font-bold text-brand-pink tracking-widest uppercase">UCE ROBOTICS LABORATORY STATION</span>
                 </div>
-                <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
-                    Don't just watch the future happen. <br>
-                    <span class="gradient-text-pink-orange font-mono">Build it.</span> <br>
-                    <span class="text-2xl sm:text-4xl font-bold text-slate-200 mt-2 block">Welcome to UCE Robotics.</span>
+                <h1 class="text-5xl sm:text-7xl font-extrabold tracking-tight text-white leading-none">
+                    Innovate, compete, <br>
+                    and <span class="gradient-text-pink-orange font-mono">collaborate</span>
                 </h1>
                 <p class="text-slate-300 leading-relaxed max-w-xl text-sm sm:text-base">
-                    Welcome to the collegiate engineering hub. We build, program, and iterate autonomous machines, hardware-in-the-loop control scripts, and multi-agent coordination frameworks designed for real-world impact.
+                    Welcome to the premier collegiate engineering club. We host technical workshops, coding competitions, gaming tournaments, and build innovative hardware/software projects designed for real-world impact.
                 </p>
-                
                 <!-- Glassmorphic Button layout -->
                 <div class="flex flex-wrap items-center gap-4 pt-2">
                     <div class="button-wrap btn-pink">
@@ -149,26 +139,64 @@
                     </div>
                     <div class="button-wrap btn-orange">
                         <button onclick="window.location.href='#membership'">
-                            <span>Get 4-Year Pass</span>
+                          <span>Get 4-Year Pass</span>
                         </button>
                         <div class="button-shadow"></div>
                     </div>
                 </div>
 
                 <!-- Stats widget container -->
-                <div class="grid grid-cols-3 gap-6 pt-10 border-t border-brand-border font-mono max-w-lg">
+                <div class="grid grid-cols-2 gap-6 pt-10 border-t border-brand-border font-mono max-w-xs text-left">
                     <div>
-                        <span class="text-3xl font-bold text-white block">15+</span>
-                        <span class="text-[10px] text-slate-400 uppercase tracking-wider">Workshops & Bootcamps Conducted</span>
+                        <span class="text-3xl font-bold text-white block">150+</span>
+                        <span class="text-[10px] text-slate-400 uppercase tracking-wider">Active Members</span>
                     </div>
                     <div>
-                        <span class="text-3xl font-bold text-white block">5+</span>
-                        <span class="text-[10px] text-slate-400 uppercase tracking-wider">Annual Flagship Events / Hackathons</span>
+                        <span class="text-3xl font-bold text-white block">10+</span>
+                        <span class="text-[10px] text-slate-400 uppercase tracking-wider">Events Run</span>
                     </div>
-                    <div>
-                        <span class="text-3xl font-bold text-white block">250+</span>
-                        <span class="text-[10px] text-slate-400 uppercase tracking-wider">Certificates Issued This Year</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ABOUT US SECTION ================= -->
+        <section id="about" class="scroll-mt-28 py-16 flex flex-col justify-center space-y-12 active-section">
+            <div class="max-w-3xl space-y-4 text-left">
+                <span class="text-xs font-mono text-brand-orange uppercase tracking-widest block">01 / CORE MISSION</span>
+                <h2 class="text-4xl font-extrabold text-white">Fostering Robotics & Embedded Engineering</h2>
+                <p class="text-slate-300 leading-relaxed">
+                    Robotics Club UCE is the premiere collegiate community dedicated to helping students get hands on experience with tech. We host regular events of various types like technical workshops, coding competitions and even the occasional gaming events!
+                </p>
+            </div>
+
+            <!-- Pillars layout -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-6 glass-panel rounded-2xl hover:border-brand-pink/35 transition-colors space-y-4 shadow-xl text-left">
+                    <div class="w-10 h-10 rounded-xl bg-brand-pink/10 flex items-center justify-center text-brand-pink">
+                        <i class="fa-solid fa-laptop-code text-lg"></i>
                     </div>
+                    <h3 class="text-lg font-bold text-white">Technical Workshops</h3>
+                    <p class="text-xs text-slate-300 font-mono leading-relaxed">
+                        Gain hands-on training in microcontrollers (ESP32, Arduino), web development, PC Assembly and more.
+                    </p>
+                </div>
+                <div class="p-6 glass-panel rounded-2xl hover:border-brand-cyan/35 transition-colors space-y-4 shadow-xl text-left">
+                    <div class="w-10 h-10 rounded-xl bg-brand-cyan/10 flex items-center justify-center text-brand-cyan">
+                        <i class="fa-solid fa-trophy text-lg"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Engineering Competitions</h3>
+                    <p class="text-xs text-slate-300 font-mono leading-relaxed">
+                        Compete in college level coding competitions, designing competitions etc...
+                    </p>
+                </div>
+                <div class="p-6 glass-panel rounded-2xl hover:border-brand-orange/35 transition-colors space-y-4 shadow-xl text-left">
+                    <div class="w-10 h-10 rounded-xl bg-brand-orange/10 flex items-center justify-center text-brand-orange">
+                        <i class="fa-solid fa-gamepad text-lg"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Tech & Gaming Events</h3>
+                    <p class="text-xs text-slate-300 font-mono leading-relaxed">
+                        Participate in tech events, collaborative project showcases, and occasional campus esports gaming tournaments.
+                    </p>
                 </div>
             </div>
         </section>
@@ -177,9 +205,9 @@
         <section id="membership" class="scroll-mt-28 py-12 flex flex-col justify-center items-center text-center space-y-10 active-section">
             <div class="max-w-3xl space-y-4">
                 <span class="text-xs font-mono text-brand-orange uppercase tracking-widest block">05 / REGISTER MEMBERSHIP</span>
-                <h2 class="text-4xl font-extrabold text-white">Choose Robotics Club Membership</h2>
+                <h2 class="text-4xl font-extrabold text-white">Robotics Club Membership</h2>
                 <p class="text-slate-300 leading-relaxed max-w-xl mx-auto">
-                    Welcome to the collegiate engineering hub. We build, program, and iterate autonomous machines, hardware-in-the-loop control scripts, and multi-agent coordination frameworks designed for real-world impact.
+                    Membership registration is currently closed. Registration for all students will reopen when the new first-year student batch arrives.
                 </p>
             </div>
 
@@ -203,15 +231,15 @@
                         class="absolute -right-[1px] -top-[1px] overflow-hidden rounded-tr-2xl"
                       >
                         <div
-                          class="absolute h-20 w-20 bg-gradient-to-r from-brand-pink to-brand-orange"
+                          class="absolute h-20 w-20 bg-gradient-to-r from-green-500 to-green-600"
                         ></div>
                         <div class="absolute h-20 w-20 bg-slate-950/90"></div>
                         <div
-                          class="absolute right-0 top-[22px] h-[2px] w-[56px] rotate-45 bg-gradient-to-r from-brand-pink to-brand-orange"
+                          class="absolute right-0 top-[22px] h-[2px] w-[56px] rotate-45 bg-gradient-to-r from-green-500 to-green-600"
                         ></div>
                         <span
-                          class="absolute right-1 top-1 text-[10px] font-semibold text-white"
-                          >POPULAR</span
+                          class="absolute right-2 top-1 text-[9px] font-semibold text-green-500"
+                          >ACTIVE</span
                         >
                       </div>
 
@@ -220,16 +248,16 @@
                           MEMBER PASS
                         </h3>
                         <div class="mt-3 flex items-baseline gap-2">
-                          <span class="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#00f5ff] via-white to-brand-cyan drop-shadow-[0_0_15px_rgba(0,245,255,0.95)]">₹150</span>
-                          <span class="text-xs font-mono font-bold text-white tracking-wider">/ 4 YEARS</span>
+                          <span class="text-4xl font-black text-white">₹150</span>
+                          <span class="text-xs font-mono font-bold text-slate-400 tracking-wider">/ 4 YEARS</span>
                         </div>
                         <p class="mt-3 text-xs text-slate-300 font-mono leading-relaxed">
-                          Welcome to the collegiate engineering hub. We build, program, and iterate autonomous machines, hardware-in-the-loop control scripts, and multi-agent coordination frameworks designed for real-world impact.
+                          Get full membership pass to access the lab, participate in technical workshops, and collaborate on projects.
                         </p>
                       </div>
 
                       <div class="relative mt-6 space-y-4 text-left">
-                        <div class="flex items-start gap-3">
+                        <div class="flex items-start gap-3 opacity-60">
                           <div
                             class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-pink/10"
                           >
@@ -238,12 +266,12 @@
                             </svg>
                           </div>
                           <div>
-                            <p class="text-sm font-medium text-white">Unlimited Lab Projects</p>
-                            <p class="text-xs text-slate-400">Create as many as you need</p>
+                            <p class="text-sm font-medium text-white">Interactive Tech Sessions</p>
+                            <p class="text-xs text-slate-400">Participate in expert-led lectures and tutorials</p>
                           </div>
                         </div>
 
-                        <div class="flex items-start gap-3">
+                        <div class="flex items-start gap-3 opacity-60">
                           <div
                             class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-pink/10"
                           >
@@ -252,12 +280,12 @@
                             </svg>
                           </div>
                           <div>
-                            <p class="text-sm font-medium text-white">Advanced Sensor Access</p>
-                            <p class="text-xs text-slate-400">Detailed insights and reports</p>
+                            <p class="text-sm font-medium text-white">Hands-On Workshops</p>
+                            <p class="text-xs text-slate-400">Apply concepts in practical lab environments</p>
                           </div>
                         </div>
 
-                        <div class="flex items-start gap-3">
+                        <div class="flex items-start gap-3 opacity-60">
                           <div
                             class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-pink/10"
                           >
@@ -266,12 +294,12 @@
                             </svg>
                           </div>
                           <div>
-                            <p class="text-sm font-medium text-white">High-Performance Compute</p>
-                            <p class="text-xs text-slate-400">Use remote nodes and resources</p>
+                            <p class="text-sm font-medium text-white">Collaborative Project Clusters</p>
+                            <p class="text-xs text-slate-400">Team up with peers to design hardware/software</p>
                           </div>
                         </div>
 
-                        <div class="flex items-start gap-3">
+                        <div class="flex items-start gap-3 opacity-60">
                           <div
                             class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-pink/10"
                           >
@@ -280,8 +308,8 @@
                             </svg>
                           </div>
                           <div>
-                            <p class="text-sm font-medium text-white">24/7 Mentorship Support</p>
-                            <p class="text-xs text-slate-400">Get help from lead operators</p>
+                            <p class="text-sm font-medium text-white">Priority Event Entry</p>
+                            <p class="text-xs text-slate-400">Get early access to premium tech seminars</p>
                           </div>
                         </div>
                       </div>
@@ -289,13 +317,13 @@
                       <div class="relative mt-8">
                         <button
                           onclick="openRegistrationForm()"
-                          class="group/btn relative w-full overflow-hidden rounded-xl bg-gradient-to-r from-brand-orange to-[#ff8e53] p-px font-semibold text-white shadow-[0_1000px_0_0_hsl(0_0%_100%_/_0%)_inset] transition-colors hover:shadow-[0_1000px_0_0_hsl(0_0%_100%_/_2%)_inset]"
+                          class="group/btn relative w-full overflow-hidden rounded-xl bg-gradient-to-r from-brand-pink to-brand-orange p-px font-semibold text-white shadow-[0_1000px_0_0_hsl(0_0%_100%_/_0%)_inset] transition-colors hover:shadow-[0_1000px_0_0_hsl(0_0%_100%_/_2%)_inset]"
                         >
                           <div
                             class="relative rounded-xl bg-slate-950/50 px-4 py-3 transition-colors group-hover/btn:bg-transparent"
                           >
                             <span class="relative flex items-center justify-center gap-2">
-                              Join Club
+                              Get 4-Year Pass
                               <svg stroke="currentColor" viewBox="0 0 24 24" fill="none" class="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1">
                                 <path d="M17 8l4 4m0 0l-4 4m4-4H3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path>
                               </svg>
@@ -305,17 +333,17 @@
                       </div>
 
                       <div class="mt-4 flex items-center justify-center gap-2">
-                        <svg stroke="currentColor" viewBox="0 0 24 24" fill="none" class="h-4 w-4 text-slate-400">
+                        <svg stroke="currentColor" viewBox="0 0 24 24" fill="none" class="h-4 w-4 text-green-500">
                           <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path>
                         </svg>
-                        <span class="text-xs font-medium text-slate-400">4-Year University Member Access</span>
+                        <span class="text-xs font-medium text-green-500">Secure Instant Registration</span>
                       </div>
                     </div>
                   </div>
                 </div>
             </div>
             
-            <span class="text-[10px] text-slate-500 uppercase tracking-widest font-mono">₹150 / 4-Year University member fee</span>
+            <span class="text-[10px] text-red-500 uppercase tracking-widest font-mono">REGISTRATION TEMPORARILY PAUSED</span>
         </section>
 
     </main>
@@ -324,14 +352,7 @@
     <footer class="bg-black/10 py-12 border-t border-brand-border/40 text-slate-500 text-xs font-mono relative z-10 mt-auto backdrop-blur-md">
         <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
             <div class="flex items-center gap-3">
-                <svg viewBox="0 0 450 120" class="h-12 w-auto text-white/50" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <g transform="translate(10, 10)">
-                        <rect x="25" y="25" width="50" height="50" rx="6" transform="rotate(45 50 50)" stroke="currentColor" stroke-width="5" fill="none"/>
-                        <rect x="36" y="38" width="28" height="20" rx="4" fill="currentColor"/>
-                    </g>
-                    <text x="120" y="65" font-family="system-ui, sans-serif" font-size="44" font-weight="900" fill="currentColor" letter-spacing="4">ROBOTICS</text>
-                    <text x="120" y="95" font-family="monospace" font-size="18" font-weight="700" fill="#ff6b35" letter-spacing="6">CLUB | UCE</text>
-                </svg>
+                <img src="assets/images/logo.png" class="h-12 w-auto object-contain opacity-70 hover:opacity-100 transition-opacity" alt="Robotics Club UCE Logo">
             </div>
             <div>
                 <span>&copy; 2026 UCE ROBOTICS CLUB. All rights reserved.</span>
@@ -442,6 +463,7 @@
 
     <!-- Global Javascript Helper -->
     <script src="js/main.js"></script>
+    <script type="module" src="js/iridescence.js"></script>
     <script>
         function openRegistrationForm() {
             const modal = document.getElementById('registration-modal');
