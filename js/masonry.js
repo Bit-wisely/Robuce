@@ -41,6 +41,9 @@ class MasonryGrid {
 
         // Render initially
         this.render();
+
+        // Setup Moments gravity void interactive parting effect
+        this.setupMomentsInteraction();
     }
 
     updateColumns() {
@@ -239,6 +242,70 @@ class MasonryGrid {
                 });
             }
         }
+    }
+
+    setupMomentsInteraction() {
+        this.container.addEventListener('mousemove', (e) => {
+            const rect = this.container.getBoundingClientRect();
+            const mx = e.clientX - rect.left;
+            const my = e.clientY - rect.top;
+
+            // Interactive gravity parting values
+            const radius = 250;
+            const maxPush = 45;
+
+            const gridItems = this.calculateGrid();
+            gridItems.forEach((item) => {
+                const el = this.container.querySelector(`[data-key="${item.id}"]`);
+                if (!el) return;
+
+                const itemX = item.x + item.w / 2;
+                const itemY = item.y + item.h / 2;
+
+                const dx = itemX - mx;
+                const dy = itemY - my;
+                const dist = Math.hypot(dx, dy);
+
+                if (dist < radius) {
+                    const factor = 1 - dist / radius;
+                    const pushFactor = Math.pow(factor, 1.5);
+                    const pushX = (dist > 0 ? (dx / dist) : 0) * maxPush * pushFactor;
+                    const pushY = (dist > 0 ? (dy / dist) : 0) * maxPush * pushFactor;
+
+                    gsap.to(el, {
+                        x: item.x + pushX,
+                        y: item.y + pushY,
+                        duration: 0.4,
+                        ease: 'power2.out',
+                        overwrite: 'auto'
+                    });
+                } else {
+                    gsap.to(el, {
+                        x: item.x,
+                        y: item.y,
+                        duration: 0.6,
+                        ease: 'power3.out',
+                        overwrite: 'auto'
+                    });
+                }
+            });
+        });
+
+        this.container.addEventListener('mouseleave', () => {
+            const gridItems = this.calculateGrid();
+            gridItems.forEach((item) => {
+                const el = this.container.querySelector(`[data-key="${item.id}"]`);
+                if (el) {
+                    gsap.to(el, {
+                        x: item.x,
+                        y: item.y,
+                        duration: 0.8,
+                        ease: 'power3.out',
+                        overwrite: 'auto'
+                    });
+                }
+            });
+        });
     }
 
     destroy() {
