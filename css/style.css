@@ -2,7 +2,7 @@
 
 :root {
   --primary: #ff4b8b;
-  --trans-dur: 0.3s;
+  --trans-dur: 0.75s;
 }
 
 .font-heading {
@@ -166,13 +166,13 @@ body {
     }
 }
 .collaborate-float {
-    animation: collaborateAmbient 5s ease-in-out infinite;
+    animation: collaborateAmbient 10s ease-in-out infinite;
 }
 
 /* Navigation active state underline styling */
 .nav-btn {
     position: relative;
-    transition: transform 0.3s ease, color 0.3s ease;
+    transition: transform 0.75s ease, color 0.75s ease;
     display: inline-block;
 }
 .nav-btn::after {
@@ -183,7 +183,7 @@ body {
     width: 0%;
     height: 2px;
     background-color: #ff6b35;
-    transition: width 0.3s ease;
+    transition: width 0.75s ease;
 }
 .nav-btn.active::after {
     width: 100%;
@@ -195,7 +195,7 @@ body {
 
 /* Active section zoom & highlight scaling on scroll */
 section {
-    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.6s ease;
+    transition: transform 1.5s cubic-bezier(0.23, 1, 0.32, 1), opacity 1.5s ease;
     opacity: 0.95;
     transform: scale(0.99);
 }
@@ -699,7 +699,7 @@ section.active-section {
 }
 
 :root {
-  --anim--hover-time: 400ms;
+  --anim--hover-time: 1000ms;
   --anim--hover-ease: cubic-bezier(0.25, 1, 0.5, 1);
 }
 
