@@ -686,6 +686,48 @@ function initTextType() {
     });
 }
 
+// Bubble pop tactile transitions for hero action keys and pills
+function initBubblePop() {
+    const elements = [
+        document.querySelector('#hero-station-pill'),
+        document.querySelector('.btn-pink'),
+        document.querySelector('.btn-orange')
+    ].filter(Boolean);
+
+    // Initial load state
+    gsap.set(elements, { scale: 0, opacity: 0 });
+
+    // Smooth elastic entrance on load
+    gsap.to(elements, {
+        scale: 1,
+        opacity: 1,
+        duration: 0.8,
+        stagger: 0.12,
+        ease: 'back.out(1.8)',
+        delay: 0.7
+    });
+
+    // Touch and Hover bubble effects
+    elements.forEach(el => {
+        el.addEventListener('mouseenter', () => {
+            gsap.to(el, {
+                scale: 1.06,
+                duration: 0.35,
+                ease: 'power2.out',
+                overwrite: 'auto'
+            });
+        });
+        el.addEventListener('mouseleave', () => {
+            gsap.to(el, {
+                scale: 1,
+                duration: 0.45,
+                ease: 'elastic.out(1.1, 0.55)',
+                overwrite: 'auto'
+            });
+        });
+    });
+}
+
 // Initialize Logic
 window.addEventListener('DOMContentLoaded', () => {
     highlightCurrentPage();
@@ -693,5 +735,6 @@ window.addEventListener('DOMContentLoaded', () => {
     initDynamicIslandNavbar();
     initScrollReveal();
     initTextType();
+    initBubblePop();
 });
 
