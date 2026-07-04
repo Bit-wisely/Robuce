@@ -673,11 +673,13 @@ function initTextType() {
             }
         }
 
+        const initialDelay = parseInt(el.getAttribute('data-initial-delay')) || 0;
+
         // Start animation trigger when visible
         const observer = new IntersectionObserver(entries => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    tick();
+                    timeout = setTimeout(tick, initialDelay);
                     observer.disconnect();
                 }
             });
