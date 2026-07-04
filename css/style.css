@@ -204,16 +204,6 @@ section.active-section {
     opacity: 1;
 }
 
-/* Floating Neon Leaf styling */
-.leaf {
-    position: absolute;
-    background: linear-gradient(135deg, rgba(255, 75, 139, 0.95), rgba(255, 107, 53, 0.95));
-    border-radius: 80% 0 85% 80%;
-    pointer-events: none;
-    filter: drop-shadow(0 0 10px rgba(255, 75, 139, 0.8));
-    z-index: 5;
-    will-change: transform, left, top;
-}
 
 /* Glassmorphic elements with backdrop filters */
 .glass-nav {
@@ -896,63 +886,6 @@ section.active-section {
   .button-wrap a:active::after { --angle-1: -75deg; }
 }
 
-/* 3D Flying Birds Styling */
-.bird {
-    position: absolute;
-    color: rgba(255, 107, 53, 0.7);
-    pointer-events: none;
-    z-index: 4;
-    will-change: transform;
-}
-.bird .wing-left {
-    transform-origin: 15px 12px;
-}
-.bird .wing-right {
-    transform-origin: 15px 12px;
-}
-@keyframes flap-left {
-    0% { transform: rotate(-30deg) skewY(-20deg); }
-    100% { transform: rotate(30deg) skewY(20deg); }
-}
-@keyframes flap-right {
-    0% { transform: rotate(30deg) skewY(20deg); }
-    100% { transform: rotate(-30deg) skewY(-20deg); }
-}
-
-/* Interactive 3D Robot Drone CSS */
-.robot-drone-wrap {
-    width: 80px;
-    height: 90px;
-    transition: transform 0.2s ease-out;
-    filter: drop-shadow(0 8px 24px rgba(0, 245, 255, 0.25));
-}
-.robot-drone-wrap:hover {
-    filter: drop-shadow(0 12px 32px rgba(255, 75, 139, 0.4));
-}
-.robot-hover-anim {
-    animation: robot-float 4s ease-in-out infinite alternate;
-}
-@keyframes robot-float {
-    0% { transform: translateY(0px) rotate(0deg); }
-    50% { transform: translateY(-8px) rotate(2deg); }
-    100% { transform: translateY(0px) rotate(-2deg); }
-}
-.robot-spin {
-    animation: robot-spin-click 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-}
-@keyframes robot-spin-click {
-    0% { transform: scale(1) rotate(0deg) rotateY(0deg); }
-    50% { transform: scale(1.2) rotate(180deg) rotateY(360deg); }
-    100% { transform: scale(1) rotate(360deg) rotateY(720deg); }
-}
-.robot-thruster {
-    animation: thruster-pulse 0.4s ease-in-out infinite alternate;
-    transform-origin: center;
-}
-@keyframes thruster-pulse {
-    0% { opacity: 0.6; transform: scaleY(0.9); }
-    100% { opacity: 1; transform: scaleY(1.2); }
-}
 
 /* Immersive background live camera drift animation */
 @keyframes bg-drift {
@@ -970,14 +903,6 @@ section.active-section {
   animation: bg-drift 30s ease-in-out infinite;
 }
 
-/* Background stability for mobile scrolling/bounce */
-#bg-parallax-wrap {
-  width: 112vw !important;
-  height: 125vh !important;
-  top: -12.5vh !important;
-  left: -6vw !important;
-  position: absolute !important;
-}
 
 /* Instagram Glass Button styling - optimized to match brand-pink */
 .instagram-glass-btn {
