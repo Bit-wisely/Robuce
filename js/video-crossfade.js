@@ -6,25 +6,36 @@ class FadingVideo {
         this.fadingOut = false;
         this.fadeMs = 500;
         this.fadeOutLead = 0.55;
+        this.initialized = false;
 
-        // Initialize element
+        // Base setup
         this.video.style.opacity = '0';
         this.video.muted = true;
         this.video.playsInline = true;
-        this.video.preload = "auto";
-        this.video.src = this.src;
+        this.video.preload = "none"; // Optimize initial load
 
         // Setup event listeners
         this.onLoadedData = this.onLoadedData.bind(this);
         this.onTimeUpdate = this.onTimeUpdate.bind(this);
         this.onEnded = this.onEnded.bind(this);
+    }
 
+    init() {
+        if (this.initialized) return;
+        this.initialized = true;
+        this.video.preload = "auto";
+        this.video.src = this.src;
         this.video.addEventListener('loadeddata', this.onLoadedData);
         this.video.addEventListener('timeupdate', this.onTimeUpdate);
         this.video.addEventListener('ended', this.onEnded);
+        this.video.load();
     }
 
     fadeTo(targetOpacity, duration) {
+        if (!this.initialized) {
+            this.init();
+        }
+
         if (this.fadeRafId) {
             cancelAnimationFrame(this.fadeRafId);
         }
@@ -67,6 +78,7 @@ class FadingVideo {
     onEnded() {
         this.video.style.opacity = '0';
         setTimeout(() => {
+            if (!this.initialized) return;
             this.video.currentTime = 0;
             this.video.play().catch(e => console.log("Play interrupted:", e));
             this.fadingOut = false;
@@ -78,18 +90,36 @@ class FadingVideo {
         if (this.fadeRafId) {
             cancelAnimationFrame(this.fadeRafId);
         }
-        this.video.removeEventListener('loadeddata', this.onLoadedData);
-        this.video.removeEventListener('timeupdate', this.onTimeUpdate);
-        this.video.removeEventListener('ended', this.onEnded);
+        if (this.initialized) {
+            this.video.removeEventListener('loadeddata', this.onLoadedData);
+            this.video.removeEventListener('timeupdate', this.onTimeUpdate);
+            this.video.removeEventListener('ended', this.onEnded);
+        }
     }
 }
 
-// Global crossfader logic
+// Optimized crossfader init
 document.addEventListener('DOMContentLoaded', () => {
     const heroVidElement = document.getElementById('hero-bg-video');
     const capVidElement = document.getElementById('capabilities-bg-video');
 
-    if (heroVidElement && capVidElement) {
+    if (!heroVidElement || !capVidElement) return;
+
+    const isMobile = window.matchMedia('(max-width: 767px)').matches;
+
+    if (isMobile) {
+        // Mobile optimization: Load ONLY one background video to preserve hardware limits and bandwidth
+        const heroVideo = new FadingVideo(
+            heroVidElement, 
+            "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260418_080021_d598092b-c4c2-4e53-8e46-94cf9064cd50.mp4"
+        );
+        heroVideo.init();
+        
+        // Remove or disable the secondary capabilities video layout entirely on mobile
+        capVidElement.style.display = 'none';
+        capVidElement.remove();
+    } else {
+        // Desktop handling: Lazy load capabilities video and crossfade smoothly using IntersectionObserver
         const heroVideo = new FadingVideo(
             heroVidElement, 
             "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260418_080021_d598092b-c4c2-4e53-8e46-94cf9064cd50.mp4"
@@ -99,40 +129,44 @@ document.addEventListener('DOMContentLoaded', () => {
             "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260418_094631_d30ab262-45ee-4b7d-99f3-5d5848c8ef13.mp4"
         );
 
-        // Track active states based on scroll position
-        let lastSection = 'hero';
-        
-        // Initial setup - hide capabilities video, let hero load
+        heroVideo.init();
         capVidElement.style.opacity = '0';
         capVidElement.style.display = 'none';
 
-        window.addEventListener('scroll', () => {
-            const scrollY = window.scrollY;
-            const threshold = window.innerHeight * 0.6; // Scroll past 60% of viewport to trigger fade
+        let lastSection = 'hero';
 
-            if (scrollY > threshold && lastSection === 'hero') {
-                lastSection = 'capabilities';
-                // Crossfade to capabilities video
-                capVidElement.style.display = 'block';
-                heroVideo.fadeTo(0, 500);
-                capVideo.fadeTo(1, 500);
-                setTimeout(() => {
-                    if (lastSection === 'capabilities') {
-                        heroVidElement.style.display = 'none';
-                    }
-                }, 500);
-            } else if (scrollY <= threshold && lastSection === 'capabilities') {
-                lastSection = 'hero';
-                // Crossfade back to hero video
-                heroVidElement.style.display = 'block';
-                capVideo.fadeTo(0, 500);
-                heroVideo.fadeTo(1, 500);
-                setTimeout(() => {
-                    if (lastSection === 'hero') {
-                        capVidElement.style.display = 'none';
-                    }
-                }, 500);
-            }
+        // High performance scroll detection using throttled scroll check
+        let scrollTimeout = null;
+        window.addEventListener('scroll', () => {
+            if (scrollTimeout) return;
+            scrollTimeout = setTimeout(() => {
+                scrollTimeout = null;
+                const scrollY = window.scrollY;
+                const threshold = window.innerHeight * 0.6;
+
+                if (scrollY > threshold && lastSection === 'hero') {
+                    lastSection = 'capabilities';
+                    capVidElement.style.display = 'block';
+                    capVideo.init(); // Lazy init capabilities video on scroll
+                    heroVideo.fadeTo(0, 500);
+                    capVideo.fadeTo(1, 500);
+                    setTimeout(() => {
+                        if (lastSection === 'capabilities') {
+                            heroVidElement.style.display = 'none';
+                        }
+                    }, 500);
+                } else if (scrollY <= threshold && lastSection === 'capabilities') {
+                    lastSection = 'hero';
+                    heroVidElement.style.display = 'block';
+                    capVideo.fadeTo(0, 500);
+                    heroVideo.fadeTo(1, 500);
+                    setTimeout(() => {
+                        if (lastSection === 'hero') {
+                            capVidElement.style.display = 'none';
+                        }
+                    }, 500);
+                }
+            }, 60); // Check every 60ms during scroll
         });
     }
 });
