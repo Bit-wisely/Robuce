@@ -21,7 +21,7 @@ Add new members to the grid inside `team.html` (`<div class="grid grid-cols-1 md
     </div>
     
     <!-- Right side details -->
-    <div class="w-2/3 p-6 flex flex-col justify-between text-left space-y-4">
+    <div class="w-2/3 p-6 flex flex-col justify-between text-left space-y-4 bg-black/80">
         <!-- Top Logo -->
         <div class="flex justify-end items-center">
             <img src="assets/images/logo.png" class="h-8 w-auto opacity-80 object-contain" alt="Robotics Logo">

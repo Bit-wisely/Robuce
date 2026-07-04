@@ -55,17 +55,6 @@
         <!-- Background videos -->
         <video id="hero-bg-video" playsinline muted class="absolute inset-0 h-full w-full object-cover object-[center_64%] brightness-[1.04] saturate-[1.08] contrast-[1.03]" style="opacity: 0;"></video>
         <video id="capabilities-bg-video" playsinline muted class="absolute inset-0 h-full w-full object-cover object-[center_64%] brightness-[1.04] saturate-[1.08] contrast-[1.03]" style="opacity: 0;"></video>
-        
-        <!-- DIJI Gradients & Glow overlays -->
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_54%,rgba(255,242,210,0.24),transparent_21%),radial-gradient(circle_at_14%_20%,rgba(255,232,190,0.2),transparent_19%),radial-gradient(circle_at_86%_22%,rgba(255,235,198,0.18),transparent_21%),radial-gradient(circle_at_54%_17%,rgba(164,219,248,0.14),transparent_26%)]"></div>
-        <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,20,28,0.05)_0%,rgba(8,20,28,0.01)_18%,rgba(7,17,24,0.05)_46%,rgba(4,11,16,0.32)_100%)]"></div>
-        <div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,14,20,0.3)_0%,rgba(5,14,20,0.08)_18%,rgba(5,14,20,0.01)_42%,rgba(5,14,20,0.03)_76%,rgba(5,14,20,0.1)_100%)]"></div>
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_96%,rgba(2,7,11,0)_0%,rgba(2,7,11,0.04)_44%,rgba(2,7,11,0.34)_88%,rgba(2,7,11,0.52)_100%)]"></div>
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_58%_56%,rgba(255,240,202,0.08),transparent_48%)] mix-blend-screen"></div>
-        
-        <!-- Glowing blur elements -->
-        <div class="absolute -left-12 bottom-[8%] h-[16rem] w-[16rem] rounded-full bg-[#f0ddb5]/10 blur-3xl md:h-[22rem] md:w-[22rem]"></div>
-        <div class="absolute -right-10 top-[18%] h-[12rem] w-[12rem] rounded-full bg-[#f3e0b5]/10 blur-3xl md:h-[18rem] md:w-[18rem]"></div>
     </div>
 
     <!-- LEAF AND BIRD EMITTERS DEACTIVATED -->
@@ -140,14 +129,14 @@
             <!-- Left Info Block -->
             <div class="space-y-6 max-w-4xl">
                 <div id="hero-station-pill" class="inline-flex items-center gap-3 px-4 py-2 bg-white/5 border border-white/15 rounded-full backdrop-blur-md shadow-lg">
-                    <span class="w-2.5 h-2.5 rounded-full bg-brand-pink animate-pulse"></span>
-                    <span class="font-mono text-xs sm:text-sm font-bold text-brand-pink tracking-widest uppercase">UCE ROBOTICS LABORATORY STATION</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-slate-800/60 animate-pulse"></span>
+                    <span class="font-robotic text-xs sm:text-sm font-black text-slate-800/60 tracking-[0.2em] uppercase">UCE ROBOTICS LABORATORY STATION</span>
                 </div>
                 <h1 class="text-4xl sm:text-7xl font-extrabold tracking-tight text-white leading-none font-heading">
                     <span class="block" data-blur-text data-delay="300" data-step-duration="1.50" data-direction="top">Innovate, compete,</span>
                     <span class="block mt-2">
                         <span data-blur-text data-delay="300" data-step-duration="1.50" data-direction="top" data-index-offset="2" class="inline-block">and</span>
-                        <span data-blur-text data-delay="300" data-step-duration="1.50" data-direction="top" data-index-offset="3" class="gradient-text-diji inline-block italic" style="font-family: 'Instrument Serif', serif; font-weight: normal; font-size: 1.08em; padding-right: 0.1em; letter-spacing: -0.01em;">collaborate.</span>
+                        <span data-blur-text data-delay="300" data-step-duration="1.50" data-direction="top" data-index-offset="3" class="inline-block text-slate-800/60 font-heading font-bold" style="font-size: 1.15em; padding-right: 0.1em; letter-spacing: 0.02em;">collaborate.</span>
                     </span>
                 </h1>
                 <p data-text-type="true" data-text='["Welcome to the premier collegiate engineering club. We host technical workshops, coding competitions, gaming tournaments, and build innovative hardware/software projects designed for real-world impact."]' data-loop="false" data-initial-delay="1500" data-typing-speed="25" class="text-slate-200 leading-relaxed max-w-xl text-sm sm:text-base min-h-[80px] p-4 rounded-xl bg-black/20 sm:bg-transparent backdrop-blur-[4px] sm:backdrop-blur-none border border-white/5 sm:border-none shadow-md sm:shadow-none">
@@ -214,7 +203,7 @@
                     class="relative overflow-hidden rounded-2xl bg-white/5 backdrop-blur-md shadow-2xl transition-all duration-300 hover:-translate-y-2 hover:shadow-brand-pink/30 border border-white/10 hover:border-brand-pink/40"
                   >
                     <div
-                      class="relative rounded-2xl bg-black/20 p-6"
+                      class="relative rounded-2xl bg-black/[0.45] p-6"
                     >
                       <div
                         class="absolute -left-16 -top-16 h-32 w-32 rounded-full bg-gradient-to-br from-brand-pink/30 to-brand-orange/0 blur-3xl transition-all duration-500 group-hover:scale-150 group-hover:opacity-90"
@@ -247,7 +236,7 @@
                           <span class="text-4xl font-black text-white">₹150</span>
                           <span class="text-xs font-mono font-bold text-slate-400 tracking-wider">/ 4 YEARS</span>
                         </div>
-                        <p class="mt-3 text-xs text-slate-300 font-mono leading-relaxed">
+                        <p class="mt-3 text-sm text-white font-mono leading-relaxed font-semibold">
                           Get full membership pass to access the lab, participate in technical workshops, and collaborate on projects.
                         </p>
                       </div>
@@ -262,8 +251,8 @@
                             </svg>
                           </div>
                           <div>
-                            <p class="text-sm font-medium text-white">Interactive Tech Sessions</p>
-                            <p class="text-xs text-slate-400">Participate in expert-led lectures and tutorials</p>
+                            <p class="text-base font-bold text-white drop-shadow-md">Interactive Tech Sessions</p>
+                            <p class="text-sm text-slate-200 font-medium">Participate in expert-led lectures and tutorials</p>
                           </div>
                         </div>
 
@@ -276,8 +265,8 @@
                             </svg>
                           </div>
                           <div>
-                            <p class="text-sm font-medium text-white">Hands-On Workshops</p>
-                            <p class="text-xs text-slate-400">Apply concepts in practical lab environments</p>
+                            <p class="text-base font-bold text-white drop-shadow-md">Hands-On Workshops</p>
+                            <p class="text-sm text-slate-200 font-medium">Apply concepts in practical lab environments</p>
                           </div>
                         </div>
 
@@ -290,8 +279,8 @@
                             </svg>
                           </div>
                           <div>
-                            <p class="text-sm font-medium text-white">Collaborative Project Clusters</p>
-                            <p class="text-xs text-slate-400">Team up with peers to design hardware/software</p>
+                            <p class="text-base font-bold text-white drop-shadow-md">Collaborative Project Clusters</p>
+                            <p class="text-sm text-slate-200 font-medium">Team up with peers to design hardware/software</p>
                           </div>
                         </div>
 
@@ -304,8 +293,8 @@
                             </svg>
                           </div>
                           <div>
-                            <p class="text-sm font-medium text-white">Priority Event Entry</p>
-                            <p class="text-xs text-slate-400">Get early access to premium tech seminars</p>
+                            <p class="text-base font-bold text-white drop-shadow-md">Priority Event Entry</p>
+                            <p class="text-sm text-slate-200 font-medium">Get early access to premium tech seminars</p>
                           </div>
                         </div>
                       </div>

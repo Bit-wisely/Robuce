@@ -164,10 +164,7 @@ function verifyCertificate() {
     }
 }
 
-// Payment Processing simulation (open/active)
-function processPayment() {
-    window.open("https://razorpay.me/@roboticsclubuce", "_blank");
-}
+
 
 // Google Apps Script Web App URL for Google Sheets suggestions collection
 const SUGGESTIONS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwGqLZ2mGYoAR9GCQesVHIZuqnBxqyYymUpjeNuvPXazMAu0dl9PzFzIEAC2P7peyhAsw/exec";
@@ -214,60 +211,7 @@ function submitSuggestion() {
     }
 }
 
-// Digital Code Overlay (Matrix Rain effect to overlay on the Gameboy screen background)
-function initMatrixRain() {
-    // Check if canvas already exists to prevent duplicate renders on dynamic updates
-    if (document.getElementById('matrix-bg')) return;
-    
-    const canvas = document.createElement('canvas');
-    canvas.id = 'matrix-bg';
-    canvas.className = 'fixed inset-0 z-0 pointer-events-none opacity-[0.06]';
-    document.body.prepend(canvas);
-    
-    const ctx = canvas.getContext('2d');
-    let width = canvas.width = window.innerWidth;
-    let height = canvas.height = window.innerHeight;
-    
-    const fontSize = 12;
-    const columns = Math.floor(width / fontSize);
-    const yPositions = Array(columns).fill(0);
-    
-    const chars = "01011001010101100110011001100110010101100110010101011001010101100110011001100110011001010110011001TETRISCODE".split('');
-    
-    function draw() {
-        ctx.fillStyle = 'rgba(9, 9, 11, 0.05)';
-        ctx.fillRect(0, 0, width, height);
-        
-        ctx.fillStyle = '#ff6b35'; // Robotics orange accent code stream
-        ctx.font = fontSize + 'px monospace';
-        
-        for (let i = 0; i < yPositions.length; i++) {
-            const char = chars[Math.floor(Math.random() * chars.length)];
-            const x = i * fontSize;
-            const y = yPositions[i];
-            
-            // Randomly flash some pink/cyan streams for visual premium feel
-            if (Math.random() > 0.98) ctx.fillStyle = '#00f5ff';
-            else if (Math.random() > 0.98) ctx.fillStyle = '#ff4b8b';
-            else ctx.fillStyle = '#ff6b35';
-            
-            ctx.fillText(char, x, y);
-            
-            if (y > 100 + Math.random() * 10000) {
-                yPositions[i] = 0;
-            } else {
-                yPositions[i] += fontSize;
-            }
-        }
-    }
-    
-    const interval = setInterval(draw, 33);
-    
-    window.addEventListener('resize', () => {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-    });
-}
+
 
 // Dynamic Island Navbar Morphing animation
 function initDynamicIslandNavbar() {
@@ -471,7 +415,7 @@ function initBubblePop() {
 // Initialize Logic
 window.addEventListener('DOMContentLoaded', () => {
     highlightCurrentPage();
-    initMatrixRain();
+
     initDynamicIslandNavbar();
     initTextType();
     initBubblePop();
