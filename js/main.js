@@ -462,9 +462,183 @@ function initMatrixRain() {
     });
 }
 
+// Dynamic Island Navbar Morphing animation
+function initDynamicIslandNavbar() {
+    const header = document.querySelector('header.glass-nav');
+    if (!header) return;
+
+    // Save original children and hide them temporarily
+    const children = Array.from(header.children);
+    gsap.set(children, { opacity: 0, scale: 0.9, y: -5 });
+
+    // Set initial compact off-screen capsule shape centered at top
+    // Note: We do NOT override height or strip vertical padding,
+    // ensuring the bubble matches the exact height and vertical dimension of the original panel!
+    gsap.set(header, {
+        y: -120,
+        width: '240px', // Matches the width of a premium capsule
+        opacity: 0,
+        borderRadius: '9999px',
+        marginLeft: 'auto',
+        marginRight: 'auto',
+        overflow: 'hidden'
+    });
+
+    // Morph layout - smooth, gentle ease
+    const tl = gsap.timeline({ delay: 0.1 });
+    tl.to(header, {
+        y: 0,
+        opacity: 1,
+        duration: 0.6,
+        ease: 'power3.out'
+    })
+    .to(header, {
+        width: '100%',
+        duration: 0.75,
+        ease: 'expo.out',
+        onComplete: () => {
+            // Restore all original CSS layout properties once animation completes
+            gsap.set(header, { clearProps: "width,borderRadius,overflow" });
+        }
+    })
+    .to(children, {
+        opacity: 1,
+        scale: 1,
+        y: 0,
+        duration: 0.5,
+        stagger: 0.05,
+        ease: 'power2.out',
+        onComplete: () => {
+            gsap.set(children, { clearProps: "all" });
+        }
+    }, '-=0.45');
+}
+
+// Native GSAP ScrollReveal (React Bits adaptation)
+function initScrollReveal() {
+    if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+    gsap.registerPlugin(ScrollTrigger);
+
+    const elements = document.querySelectorAll('[data-scroll-reveal]');
+    elements.forEach(el => {
+        const text = el.innerText;
+        
+        // Split text by words and wrap
+        const words = text.split(/(\s+)/).map(word => {
+            if (word.match(/^\s+$/)) return word;
+            return `<span class="word" style="display: inline-block; will-change: opacity, filter;">${word}</span>`;
+        }).join('');
+        el.innerHTML = words;
+
+        const wordElements = el.querySelectorAll('.word');
+        const baseRotation = parseFloat(el.getAttribute('data-base-rotation')) || 3;
+        const baseOpacity = parseFloat(el.getAttribute('data-base-opacity')) || 0.1;
+        const blurStrength = parseFloat(el.getAttribute('data-blur-strength')) || 4;
+
+        // Container rotation trigger
+        gsap.fromTo(el,
+            { transformOrigin: '0% 50%', rotate: baseRotation },
+            {
+                ease: 'none',
+                rotate: 0,
+                scrollTrigger: {
+                    trigger: el,
+                    start: 'top bottom',
+                    end: 'bottom bottom',
+                    scrub: true
+                }
+            }
+        );
+
+        // Word opacity trigger
+        gsap.fromTo(wordElements,
+            { opacity: baseOpacity },
+            {
+                ease: 'none',
+                opacity: 1,
+                stagger: 0.05,
+                scrollTrigger: {
+                    trigger: el,
+                    start: 'top bottom-=20%',
+                    end: 'bottom bottom',
+                    scrub: true
+                }
+            }
+        );
+
+        // Word blur trigger
+        gsap.fromTo(wordElements,
+            { filter: `blur(${blurStrength}px)` },
+            {
+                ease: 'none',
+                filter: 'blur(0px)',
+                stagger: 0.05,
+                scrollTrigger: {
+                    trigger: el,
+                    start: 'top bottom-=20%',
+                    end: 'bottom bottom',
+                    scrub: true
+                }
+            }
+        );
+    });
+}
+
+// Native GSAP SplitText (React Bits adaptation)
+function initSplitText() {
+    if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+    gsap.registerPlugin(ScrollTrigger);
+
+    const elements = document.querySelectorAll('[data-split-text]');
+    elements.forEach(el => {
+        const text = el.innerText.trim();
+        const splitType = el.getAttribute('data-split-type') || 'chars';
+        
+        let htmlContent = '';
+        if (splitType.includes('chars')) {
+            htmlContent = text.split('').map(char => {
+                if (char === ' ') return ' ';
+                return `<span class="split-char" style="display: inline-block; will-change: transform, opacity;">${char}</span>`;
+            }).join('');
+        } else {
+            htmlContent = text.split(/\s+/).map(word => {
+                return `<span class="split-word" style="display: inline-block; will-change: transform, opacity;">${word}</span>`;
+            }).join(' ');
+        }
+        el.innerHTML = htmlContent;
+
+        const targets = el.querySelectorAll('.split-char, .split-word');
+        const delay = parseFloat(el.getAttribute('data-delay')) || 50;
+        const duration = parseFloat(el.getAttribute('data-duration')) || 1.25;
+        const ease = el.getAttribute('data-ease') || 'power3.out';
+        const fromY = parseFloat(el.getAttribute('data-from-y')) ?? 40;
+        const fromOpacity = parseFloat(el.getAttribute('data-from-opacity')) ?? 0;
+
+        gsap.fromTo(targets, 
+            { opacity: fromOpacity, y: fromY },
+            {
+                opacity: 1,
+                y: 0,
+                duration: duration,
+                ease: ease,
+                stagger: delay / 1000,
+                scrollTrigger: {
+                    trigger: el,
+                    start: 'top 85%',
+                    once: true,
+                    fastScrollEnd: true
+                }
+            }
+        );
+    });
+}
+
 // Initialize Logic
 window.addEventListener('DOMContentLoaded', () => {
     highlightCurrentPage();
     initMatrixRain();
+    initDynamicIslandNavbar();
+    initScrollReveal();
+    initSplitText();
 });
 
