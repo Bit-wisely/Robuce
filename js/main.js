@@ -584,52 +584,105 @@ function initScrollReveal() {
     });
 }
 
-// Native GSAP SplitText (React Bits adaptation)
-function initSplitText() {
-    if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
-    gsap.registerPlugin(ScrollTrigger);
-
-    const elements = document.querySelectorAll('[data-split-text]');
+// Native GSAP-backed TextType Typing Animation (React Bits adaptation)
+function initTextType() {
+    const elements = document.querySelectorAll('[data-text-type]');
     elements.forEach(el => {
-        const text = el.innerText.trim();
-        const splitType = el.getAttribute('data-split-type') || 'chars';
-        
-        let htmlContent = '';
-        if (splitType.includes('chars')) {
-            htmlContent = text.split('').map(char => {
-                if (char === ' ') return ' ';
-                return `<span class="split-char" style="display: inline-block; will-change: transform, opacity;">${char}</span>`;
-            }).join('');
-        } else {
-            htmlContent = text.split(/\s+/).map(word => {
-                return `<span class="split-word" style="display: inline-block; will-change: transform, opacity;">${word}</span>`;
-            }).join(' ');
+        const textAttr = el.getAttribute('data-text');
+        if (!textAttr) return;
+
+        let textArray = [];
+        try {
+            // Check if it's JSON array format
+            if (textAttr.trim().startsWith('[')) {
+                textArray = JSON.parse(textAttr);
+            } else {
+                textArray = [textAttr];
+            }
+        } catch (e) {
+            textArray = [textAttr];
         }
-        el.innerHTML = htmlContent;
 
-        const targets = el.querySelectorAll('.split-char, .split-word');
-        const delay = parseFloat(el.getAttribute('data-delay')) || 50;
-        const duration = parseFloat(el.getAttribute('data-duration')) || 1.25;
-        const ease = el.getAttribute('data-ease') || 'power3.out';
-        const fromY = parseFloat(el.getAttribute('data-from-y')) ?? 40;
-        const fromOpacity = parseFloat(el.getAttribute('data-from-opacity')) ?? 0;
+        const typingSpeed = parseInt(el.getAttribute('data-typing-speed')) || 35;
+        const pauseDuration = parseInt(el.getAttribute('data-pause-duration')) || 2500;
+        const deletingSpeed = parseInt(el.getAttribute('data-deleting-speed')) || 20;
+        const loop = el.getAttribute('data-loop') !== 'false';
+        const showCursor = el.getAttribute('data-show-cursor') !== 'false';
+        const cursorChar = el.getAttribute('data-cursor-char') || '|';
 
-        gsap.fromTo(targets, 
-            { opacity: fromOpacity, y: fromY },
-            {
-                opacity: 1,
-                y: 0,
-                duration: duration,
-                ease: ease,
-                stagger: delay / 1000,
-                scrollTrigger: {
-                    trigger: el,
-                    start: 'top 85%',
-                    once: true,
-                    fastScrollEnd: true
+        // Set layout container classes
+        el.classList.add('text-type');
+        el.innerHTML = '<span class="text-type__content"></span>';
+        const contentSpan = el.querySelector('.text-type__content');
+
+        // Apply aligned soft cream / gold font color for premium aesthetic matching background
+        contentSpan.style.color = '#efe6cf';
+
+        let cursorSpan = null;
+        if (showCursor) {
+            cursorSpan = document.createElement('span');
+            cursorSpan.className = 'text-type__cursor';
+            cursorSpan.innerText = cursorChar;
+            el.appendChild(cursorSpan);
+
+            // Animate cursor blink using GSAP
+            gsap.to(cursorSpan, {
+                opacity: 0,
+                duration: 0.5,
+                repeat: -1,
+                yoyo: true,
+                ease: 'power2.inOut'
+            });
+        }
+
+        let currentTextIndex = 0;
+        let currentCharIndex = 0;
+        let isDeleting = false;
+        let displayedText = '';
+        let timeout = null;
+
+        function tick() {
+            const currentText = textArray[currentTextIndex];
+            if (isDeleting) {
+                if (displayedText === '') {
+                    isDeleting = false;
+                    if (currentTextIndex === textArray.length - 1 && !loop) {
+                        return;
+                    }
+                    currentTextIndex = (currentTextIndex + 1) % textArray.length;
+                    currentCharIndex = 0;
+                    timeout = setTimeout(tick, 500); // short pause before typing next sentence
+                } else {
+                    displayedText = displayedText.slice(0, -1);
+                    contentSpan.innerText = displayedText;
+                    timeout = setTimeout(tick, deletingSpeed);
+                }
+            } else {
+                if (currentCharIndex < currentText.length) {
+                    displayedText += currentText[currentCharIndex];
+                    contentSpan.innerText = displayedText;
+                    currentCharIndex++;
+                    timeout = setTimeout(tick, typingSpeed);
+                } else {
+                    if (!loop && currentTextIndex === textArray.length - 1) return;
+                    timeout = setTimeout(() => {
+                        isDeleting = true;
+                        tick();
+                    }, pauseDuration);
                 }
             }
-        );
+        }
+
+        // Start animation trigger when visible
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    tick();
+                    observer.disconnect();
+                }
+            });
+        }, { threshold: 0.1 });
+        observer.observe(el);
     });
 }
 
@@ -639,6 +692,6 @@ window.addEventListener('DOMContentLoaded', () => {
     initMatrixRain();
     initDynamicIslandNavbar();
     initScrollReveal();
-    initSplitText();
+    initTextType();
 });
 

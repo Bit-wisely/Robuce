@@ -114,6 +114,18 @@ body {
     backface-visibility: hidden;
 }
 
+.text-type {
+    display: inline-block;
+    white-space: pre-wrap;
+}
+
+.text-type__cursor {
+    margin-left: 0.25rem;
+    display: inline-block;
+    color: #ff4b8b;
+    font-weight: bold;
+}
+
 
 
 @keyframes windSway {
