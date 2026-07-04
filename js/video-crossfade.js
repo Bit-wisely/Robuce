@@ -111,7 +111,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Mobile optimization: Load ONLY one background video to preserve hardware limits and bandwidth
         const heroVideo = new FadingVideo(
             heroVidElement, 
-            "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260314_131748_f2ca2a28-fed7-44c8-b9a9-bd9acdd5ec31.mp4"
+            "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260520_111942_8fc50f9e-4dfd-45c1-81bb-d93342a23d87.mp4"
         );
         heroVideo.init();
         
@@ -122,11 +122,11 @@ document.addEventListener('DOMContentLoaded', () => {
         // Desktop handling: Lazy load capabilities video and crossfade smoothly using IntersectionObserver
         const heroVideo = new FadingVideo(
             heroVidElement, 
-            "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260314_131748_f2ca2a28-fed7-44c8-b9a9-bd9acdd5ec31.mp4"
+            "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260520_111942_8fc50f9e-4dfd-45c1-81bb-d93342a23d87.mp4"
         );
         const capVideo = new FadingVideo(
             capVidElement,
-            "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260314_131748_f2ca2a28-fed7-44c8-b9a9-bd9acdd5ec31.mp4"
+            "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260520_111942_8fc50f9e-4dfd-45c1-81bb-d93342a23d87.mp4"
         );
 
         heroVideo.init();
