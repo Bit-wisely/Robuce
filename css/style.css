@@ -6,8 +6,8 @@
 }
 
 .font-heading {
-    font-family: 'Instrument Serif', serif;
-    font-style: italic;
+    font-family: 'FSP DEMO - PODIUM Sharp 4.11', sans-serif;
+    font-style: normal;
 }
 
 .font-body {
@@ -1259,5 +1259,35 @@ section.active-section {
   border: 1px solid rgba(255, 255, 255, 0.15);
   box-shadow: 0px 10px 50px -10px rgba(0, 0, 0, 0.4);
   background-color: rgba(255, 255, 255, 0.03);
+}
+
+/* Retro gaming CRT scanline and cyber grid overlay */
+body::after {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.12) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.005), rgba(0, 0, 255, 0.02));
+  z-index: 9999;
+  background-size: 100% 4px, 4px 100%;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+/* Futuristic gaming HUD panel corners */
+.glass-panel {
+  position: relative;
+}
+.glass-panel::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border: 1px solid rgba(0, 245, 255, 0.05);
+  border-radius: inherit;
+  pointer-events: none;
+  transition: border-color 0.5s ease;
+}
+.glass-panel:hover::after {
+  border-color: rgba(0, 245, 255, 0.25);
 }
 

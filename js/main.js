@@ -733,7 +733,7 @@ function initBubblePop() {
 // Initialize Logic
 window.addEventListener('DOMContentLoaded', () => {
     highlightCurrentPage();
-    initMatrixRain();
+    // initMatrixRain();
     initDynamicIslandNavbar();
     initScrollReveal();
     initTextType();
