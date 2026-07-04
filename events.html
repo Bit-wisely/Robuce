@@ -10,6 +10,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Global Custom Styles -->
     <link rel="stylesheet" href="css/style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
     
     <script>
         tailwind.config = {
@@ -25,8 +29,13 @@
                             border: 'rgba(255, 255, 255, 0.08)'
                         }
                     },
+                    borderRadius: {
+                        DEFAULT: '9999px'
+                    },
                     fontFamily: {
-                        sans: ['system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+                        sans: ['Barlow', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+                        heading: ['"Instrument Serif"', 'serif'],
+                        body: ['Barlow', 'sans-serif'],
                         mono: ['monospace', 'Courier New', 'Courier']
                     }
                 }
@@ -39,10 +48,10 @@
     <!-- BACKDROP OVERLAY FOR MOBILE MENU -->
     <div id="menu-backdrop" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-15 opacity-0 pointer-events-none transition-all duration-300"></div>
 
-    <!-- FULL PAGE IRIDESCENCE WEBGL BACKGROUND -->
-    <div id="iridescence-bg">
-        <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/60 pointer-events-none z-10"></div>
-        <div class="grid-bg opacity-30 z-10"></div>
+    <!-- CINEMATIC SPACE BACKGROUND VIDEOS -->
+    <div class="fixed inset-0 w-full h-full pointer-events-none -z-10 overflow-hidden bg-black">
+        <video id="hero-bg-video" playsinline muted class="absolute left-1/2 top-0 -translate-x-1/2 object-cover object-top" style="width: 120%; height: 120%; opacity: 0;"></video>
+        <video id="capabilities-bg-video" playsinline muted class="absolute inset-0 w-full h-full object-cover" style="opacity: 0;"></video>
     </div>
 
     <!-- LEAF AND BIRD EMITTERS DEACTIVATED -->
@@ -302,7 +311,7 @@
 
     <!-- Global Javascript Helper -->
     <script src="js/main.js"></script>
-    <script type="module" src="js/iridescence.js"></script>
+    <script src="js/video-crossfade.js"></script>
     
     <script>
         const pastEventsData = {
