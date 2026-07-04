@@ -149,6 +149,12 @@ body {
     -webkit-text-fill-color: transparent;
 }
 
+.gradient-text-diji {
+    background: linear-gradient(135deg, #efe6cf 0%, #d5b887 50%, #efe6cf 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
 /* Navigation active state underline styling */
 .nav-btn {
     position: relative;
